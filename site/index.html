@@ -130,12 +130,41 @@ h2.sec small{font:400 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:
 .in .v{font:700 14px var(--serif);color:var(--c);text-align:right;text-shadow:0 0 10px var(--c)}
 .in .s{font-size:10px;color:var(--mut);text-align:right;letter-spacing:.04em}
 </style>
+<section class="pn wlp"><h2 class="sec"><span class="star">★</span> Ma liste de surveillance <small>suivre des entreprises précises · gardée dans ce navigateur</small></h2>
+<form class="wlf" id="wlf"><input id="wlin" placeholder="> nom ou symbole : Tesla, Nvidia, DAL…" autocomplete="off" aria-label="Ajouter une entreprise à surveiller"><button type="submit">AJOUTER</button></form>
+<div class="chips" id="wlch"></div><div class="wlr" id="wlout"></div></section>
 <div class="duo">
 <section class="pn"><h2 class="sec">Alertes <small id="alertCount"></small></h2><div class="alerts" id="alerts"></div><button class="more" id="moreAl" hidden>Voir tout</button></section>
 <section class="pn"><h2 class="sec">Initiés <small>achats et ventes de dirigeants · Form 4</small></h2><div id="insSum"></div><div class="ins" id="ins"></div></section>
 </div>
 <h2 class="sec" style="margin:20px 0 10px">Tous les rapports <small>10-K · 10-Q · 8-K</small></h2>
 
+<style>
+.wlp{margin:14px 0}
+.wlf{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.wlf input{flex:1;min-width:180px;background:rgba(6,1,10,.8);color:var(--tx,#ecdde6);border:1px solid var(--line);padding:9px 12px;font:inherit;font-size:13px}
+.wlf input:focus{outline:none;border-color:#b794f6;box-shadow:0 0 14px rgba(183,148,246,.35)}
+.wlf button,.chip{font:inherit;cursor:pointer}
+.wlf button{background:linear-gradient(180deg,#7b4fd1,#4a2a8f);color:#fff;border:1px solid #b794f6;padding:0 16px;letter-spacing:.1em;font-size:12px}
+.wlf button:hover{box-shadow:0 0 16px rgba(183,148,246,.5)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:1px solid #b794f6;color:#e4d6ff;background:rgba(183,148,246,.1);font-size:12px}
+.chip.sug{border-style:dashed;border-color:var(--line);color:var(--dim);background:transparent}
+.chip.sug:hover{color:#fff;border-color:#b794f6}
+.chip b{color:#ff3b61;font-weight:400}
+.chip b:hover{text-shadow:0 0 8px #ff3b61}
+.wlr{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#5a1530 #0a0310}
+.wr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-left:3px solid #b794f6;background:rgba(8,2,12,.72);color:inherit;text-decoration:none;font-size:12px}
+.wr:hover{box-shadow:0 0 14px rgba(183,148,246,.4)}
+.wr .t{font:700 9px var(--serif);letter-spacing:.14em;color:#b794f6;border:1px solid #b794f6;padding:1px 6px}
+.wr .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f4e6ee}
+.wr .m span{color:var(--mut)}
+.wr .d{color:var(--mut);font-size:11px}
+.al.wl,.in.wl{box-shadow:0 0 0 1px #b794f6,0 0 18px rgba(183,148,246,.35)}
+.star{color:#b794f6;text-shadow:0 0 8px #b794f6}
+tr.wl td.co{color:#e4d6ff}
+.bar button#wlb.on{background:linear-gradient(180deg,#7b4fd1,#4a2a8f);border-color:#b794f6;color:#fff}
+</style>
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .bar input{flex:1;min-width:180px;background:rgba(8,2,12,.9);color:var(--fg);border:1px solid var(--line);padding:9px 12px;font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
@@ -159,7 +188,7 @@ td.co{white-space:normal;max-width:330px;color:#f1e3ec}
 </style>
 <div class="bar">
   <input id="q" placeholder="> chercher une entreprise…" autocomplete="off" aria-label="Chercher une entreprise">
-  <button data-f="ALL" class="on">TOUS</button><button data-f="10-K">10-K</button><button data-f="10-Q">10-Q</button><button data-f="8-K">8-K</button><button id="fin">AVEC CHIFFRES</button>
+  <button data-f="ALL" class="on">TOUS</button><button data-f="10-K">10-K</button><button data-f="10-Q">10-Q</button><button data-f="8-K">8-K</button><button id="fin">AVEC CHIFFRES</button><button id="wlb">★ MA LISTE</button>
 </div>
 <div class="tw"><table>
   <thead><tr><th data-s="updated">Déposé</th><th data-s="form">Type</th><th data-s="company">Entreprise</th><th data-s="revenue">Revenus</th><th data-s="net_income">Résultat net</th><th data-s="period_end">Période</th><th>Doc</th></tr></thead>
@@ -170,17 +199,17 @@ td.co{white-space:normal;max-width:330px;color:#f1e3ec}
 
 <script>
 const $=s=>document.querySelector(s);
-let D=null,filt="ALL",onlyFin=false,sortK="updated",dir=-1;
+let D=null,filt="ALL",onlyFin=false,wlOnly=false,sortK="updated",dir=-1;
 const money=v=>{if(v==null)return"—";const a=Math.abs(v),s=v<0?"-":"";
   return s+(a>=1e9?(a/1e9).toFixed(2)+" G$":a>=1e6?(a/1e6).toFixed(1)+" M$":a>=1e3?(a/1e3).toFixed(0)+" k$":a+" $")};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function render(){
   const q=$("#q").value.trim().toLowerCase();
-  let r=D.filings.filter(x=>(filt==="ALL"||x.form===filt)&&(!onlyFin||x.revenue!=null)&&(!q||x.company.toLowerCase().includes(q)));
+  let r=D.filings.filter(x=>(filt==="ALL"||x.form===filt)&&(!onlyFin||x.revenue!=null)&&(!wlOnly||isW(x.company))&&(!q||x.company.toLowerCase().includes(q)));
   r.sort((a,b)=>{const A=a[sortK],B=b[sortK];if(A==null)return 1;if(B==null)return -1;return(A>B?1:A<B?-1:0)*dir});
-  $("#rows").innerHTML=r.map(x=>`<tr><td>${esc(x.filed)}</td><td><span class="f ${x.form==="10-K"?"k":x.form==="8-K"?"e":""}">${esc(x.form)}</span></td>
-   <td class="co">${esc(x.company)}</td><td class="n">${money(x.revenue)}</td><td class="n ${x.net_income<0?"neg":""}">${money(x.net_income)}</td>
+  $("#rows").innerHTML=r.map(x=>`<tr class="${isW(x.company)?"wl":""}"><td>${esc(x.filed)}</td><td><span class="f ${x.form==="10-K"?"k":x.form==="8-K"?"e":""}">${esc(x.form)}</span></td>
+   <td class="co">${isW(x.company)?'<span class="star">★</span> ':""}${esc(x.company)}</td><td class="n">${money(x.revenue)}</td><td class="n ${x.net_income<0?"neg":""}">${money(x.net_income)}</td>
    <td>${x.period_end?esc(x.period_end)+" ("+(x.period_days>200?"an":"trim.")+")":"—"}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">ouvrir ↗</a></td></tr>`).join("")
    ||`<tr><td colspan="7">aucun résultat</td></tr>`;
 }
@@ -195,13 +224,13 @@ const SEVL={critique:"CRITIQUE",important:"IMPORTANT",info:"INFO"};let showAll=f
 function renderAlerts(){
   const A=D.alerts||[];$("#alertCount").textContent=A.length?A.length+" détectée"+(A.length>1?"s":"")+" · classées par gravité":"";
   const list=showAll?A:A.slice(0,6);
-  $("#alerts").innerHTML=list.map(a=>`<a class="al ${a.sev}" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="al-top"><span class="pill">${SEVL[a.sev]}</span><span>${esc(a.form)}</span><span>${esc(a.filed)}</span></div><div class="al-t">${esc(a.title)}</div><div class="al-c">${esc(a.company)}</div>${a.detail?`<div class="al-d">${esc(a.detail)}</div>`:""}</a>`).join("")||`<div class="empty">Aucune alerte pour le moment.</div>`;
+  $("#alerts").innerHTML=list.map(a=>`<a class="al ${a.sev}${isW(a.company)?" wl":""}" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="al-top"><span class="pill">${SEVL[a.sev]}</span>${isW(a.company)?'<span class="star">★</span>':""}<span>${esc(a.form)}</span><span>${esc(a.filed)}</span></div><div class="al-t">${esc(a.title)}</div><div class="al-c">${esc(a.company)}</div>${a.detail?`<div class="al-d">${esc(a.detail)}</div>`:""}</a>`).join("")||`<div class="empty">Aucune alerte pour le moment.</div>`;
   const b=$("#moreAl");b.hidden=A.length<=6;b.textContent=showAll?"Réduire":"Voir tout ("+A.length+")";
 }
 function renderIns(){
   const I=D.insiders||[],buy=I.filter(r=>r.side==="achat").reduce((s,r)=>s+r.value,0),sell=I.filter(r=>r.side==="vente").reduce((s,r)=>s+r.value,0),tot=buy+sell||1;
   $("#insSum").innerHTML=I.length?`<div class="sum"><span style="color:#8be9ff">ACHATS ${money(buy)}</span><span style="color:#ff3b61">VENTES ${money(sell)}</span></div><div class="bar2"><i style="width:${buy/tot*100}%;background:#8be9ff"></i><i style="width:${sell/tot*100}%;background:#ff3b61"></i></div>`:"";
-  $("#ins").innerHTML=I.map(r=>`<a class="in ${r.side}" href="${esc(r.url)}" target="_blank" rel="noopener"><div class="l1">${esc(r.issuer)}${r.symbol?` <span>(${esc(r.symbol)})</span>`:""}</div><div class="v">${money(r.value)}</div><div class="l2">${esc(r.owner)}${r.role?" · "+esc(r.role):""}</div><div class="s">${r.side.toUpperCase()} · ${r.shares.toLocaleString("fr-CA")} @ ${r.price} $</div></a>`).join("")||`<div class="empty">Aucune transaction notable pour le moment.</div>`;
+  $("#ins").innerHTML=I.map(r=>`<a class="in ${r.side}${isW(r.issuer,r.symbol)?" wl":""}" href="${esc(r.url)}" target="_blank" rel="noopener"><div class="l1">${isW(r.issuer,r.symbol)?'<span class="star">★</span> ':""}${esc(r.issuer)}${r.symbol?` <span>(${esc(r.symbol)})</span>`:""}</div><div class="v">${money(r.value)}</div><div class="l2">${esc(r.owner)}${r.role?" · "+esc(r.role):""}</div><div class="s">${r.side.toUpperCase()} · ${r.shares.toLocaleString("fr-CA")} @ ${r.price} $</div></a>`).join("")||`<div class="empty">Aucune transaction notable pour le moment.</div>`;
 }
 function buildTicker(){
   const A=(D.alerts||[]).slice(0,10),bar=$("#tkbar");bar.hidden=!A.length;if(!A.length)return;
@@ -209,7 +238,31 @@ function buildTicker(){
   const inner=$("#tkInner");inner.innerHTML=one+one;
   requestAnimationFrame(()=>inner.style.setProperty("--tkdur",Math.max(25,inner.scrollWidth/2/55)+"s"));
 }
-function extra(){renderAlerts();renderIns();buildTicker()}
+
+let WL=[];try{WL=JSON.parse(localStorage.getItem("sc_wl")||"[]").filter(x=>typeof x==="string").slice(0,30)}catch(e){}
+const nrm=s=>String(s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim();
+function isW(name,sym){
+  if(!WL.length)return false;const n=nrm(name),toks=n.split(" "),s=nrm(sym);
+  return WL.some(t=>{const k=nrm(t);if(!k)return false;if(s&&s===k)return true;
+    return k.length<=3?toks.includes(k):(" "+n).includes(" "+k)});
+}
+function saveWL(){try{localStorage.setItem("sc_wl",JSON.stringify(WL))}catch(e){}}
+function renderWL(){
+  const sug=["Tesla","Nvidia","Apple","Delta","Microsoft"].filter(s=>!WL.some(w=>nrm(w)===nrm(s)));
+  $("#wlch").innerHTML=WL.map((w,i)=>`<span class="chip">${esc(w)} <b data-r="${i}" title="Retirer" role="button">✕</b></span>`).join("")+(WL.length?"":sug.map(s=>`<button type="button" class="chip sug" data-a="${esc(s)}">+ ${esc(s)}</button>`).join(""));
+  const A=(D.alerts||[]).filter(a=>isW(a.company)).map(a=>({t:SEVL[a.sev],m:a.company,x:a.title,d:a.filed,u:a.url})),
+        I=(D.insiders||[]).filter(r=>isW(r.issuer,r.symbol)).map(r=>({t:r.side.toUpperCase(),m:r.issuer,x:money(r.value)+" · "+r.owner,d:r.date,u:r.url})),
+        seen=new Set(A.map(a=>a.u)),
+        F=D.filings.filter(f=>isW(f.company)&&!seen.has(f.url)).map(f=>({t:f.form,m:f.company,x:f.revenue!=null?"revenus "+money(f.revenue):"nouveau dépôt",d:f.filed,u:f.url})),
+        all=[...A,...I,...F].sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,14);
+  $("#wlout").innerHTML=all.map(r=>`<a class="wr" href="${esc(r.u)}" target="_blank" rel="noopener"><span class="t">${esc(r.t)}</span><span class="m">${esc(r.m)} <span>— ${esc(r.x)}</span></span><span class="d">${esc(r.d)}</span></a>`).join("")
+    ||`<div class="empty">${WL.length?"Rien de récent sur ta liste pour le moment. Les nouveaux dépôts apparaîtront ici dès qu’ils sortent.":"Ajoute quelques entreprises : tu verras ici leurs alertes, leurs dépôts et les transactions de leurs dirigeants."}</div>`;
+}
+function wlChanged(){saveWL();renderWL();render();renderAlerts();renderIns()}
+$("#wlf").onsubmit=e=>{e.preventDefault();const v=$("#wlin").value.trim().slice(0,40);if(v&&!WL.some(w=>nrm(w)===nrm(v))&&WL.length<30)WL.push(v);$("#wlin").value="";wlChanged()};
+$("#wlch").onclick=e=>{const r=e.target.dataset.r,a=e.target.dataset.a;if(r!=null)WL.splice(+r,1);else if(a)WL.push(a);else return;wlChanged()};
+$("#wlb").onclick=e=>{wlOnly=!wlOnly;e.target.classList.toggle("on",wlOnly);render()};
+function extra(){renderAlerts();renderIns();buildTicker();renderWL()}
 $("#moreAl").onclick=()=>{showAll=!showAll;renderAlerts()};
 function tick(){
   if(!D)return;const m=Math.max(0,Math.round((Date.now()-new Date(D.generated))/60000));
