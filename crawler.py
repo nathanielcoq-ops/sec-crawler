@@ -79,25 +79,49 @@ DOC_RE = re.compile(r'href="(?:/ix\?doc=)?(/Archives/edgar/data/[^"]+?\.htm)"', 
 
 
 def clean_text(raw):
+    """HTML -> texte brut en gardant les paragraphes (un paragraphe par ligne)."""
     raw = re.sub(r"(?is)<ix:header>.*?</ix:header>", " ", raw)
     raw = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
-    raw = re.sub(r"(?s)<[^>]+>", " ", raw)
-    return re.sub(r"\s+", " ", html.unescape(raw)).strip()
+    raw = re.sub(r"(?i)</(p|div|tr|li|h[1-6]|table)>|<br\s*/?>", "\n", raw)
+    raw = html.unescape(re.sub(r"(?s)<[^>]+>", " ", raw))
+    lines = [re.sub(r"[ \t\r\f\v\xa0]+", " ", l).strip() for l in raw.split("\n")]
+    return "\n".join(l for l in lines if l)
 
 
-def pick_excerpt(text, form, n=1800):
-    """Garde un passage lisible : apres la page de garde, debut du vrai contenu."""
-    start = 0
+def _cut(text, start, n=2000):
+    chunk = text[start:start + n + 200]
+    if len(chunk) > n:
+        chunk = chunk[:n]
+        cut = max(chunk.rfind(". "), chunk.rfind(".\n"))
+        chunk = chunk[:cut + 1] if cut > n * 0.6 else chunk.rsplit(" ", 1)[0]
+    return chunk
+
+
+def _prose_score(ex):
+    """Plus c'est bas, plus c'est du vrai texte (peu de chiffres, lignes longues)."""
+    if len(ex) < 600 or len(re.findall(r"Item\s+\d", ex)) > 3:
+        return 9
+    digits = sum(c.isdigit() for c in ex) / len(ex)
+    lines = [l for l in ex.split("\n") if l.strip()]
+    long_share = sum(len(l) > 70 for l in lines) / max(1, len(lines))
+    return digits + (1 - long_share) * 0.15
+
+
+def pick_excerpt(text, form):
+    """Cherche le passage le plus lisible (prose) apres la page de garde."""
     if form.startswith("8-K"):
         m = re.search(r"Item\s+\d\.\d\d", text)
-        start = m.start() if m else len(text) // 8
+        starts = [m.start() if m else len(text) // 8]
     else:
-        ms = list(re.finditer(r"Item\s+1\.?\s", text))
-        start = ms[1].start() if len(ms) > 1 else (ms[0].start() if ms else len(text) // 8)
-    chunk = text[start:start + n + 80]
-    if len(chunk) > n:
-        chunk = chunk[:n].rsplit(" ", 1)[0]
-    return chunk
+        pat = r"(Item\s+1A?\.?\s|Overview|Management.s Discussion and Analysis|Forward-Looking Statements|Executive Summary|Business Overview|General)"
+        starts = [m.start() for m in re.finditer(pat, text)][:40] or [len(text) // 8]
+    best, bs = "", 9
+    for st in starts:
+        ex = _cut(text, st)
+        sc = _prose_score(ex)
+        if sc < bs:
+            best, bs = ex, sc
+    return best if bs < 0.075 else ""
 
 
 def fetch_excerpt(row):
@@ -109,7 +133,7 @@ def fetch_excerpt(row):
         raw = urllib.request.urlopen(urllib.request.Request(
             "https://www.sec.gov" + m.group(1), headers={"User-Agent": UA, "Accept-Encoding": "identity"}), timeout=25).read(1_500_000)
         ex = pick_excerpt(clean_text(raw.decode("utf-8", "ignore")), row["form"])
-        if len(ex) > 200 and len(re.findall(r"Item\s+\d", ex)) <= 3:  # evite les tables des matieres
+        if ex:
             row["excerpt"] = ex
     except Exception:
         return
