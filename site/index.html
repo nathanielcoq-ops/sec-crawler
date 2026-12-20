@@ -72,7 +72,7 @@ td.co{white-space:normal;max-width:330px}
   <thead><tr><th data-s="updated">Déposé</th><th data-s="form">Type</th><th data-s="company">Entreprise</th><th data-s="revenue">Revenus</th><th data-s="net_income">Résultat net</th><th data-s="period_end">Période</th><th>Doc</th></tr></thead>
   <tbody id="rows"></tbody>
 </table></div>
-<p class="foot">Source : SEC EDGAR (données publiques). Revenus et résultat net viennent du XBRL et ne sont affichés que s'ils sont récents. Version beta : snapshot de la dernière exécution du crawler, pas un flux continu. Informations à titre indicatif, pas un conseil financier.</p>
+<p class="foot">Source : SEC EDGAR (données publiques). Revenus et résultat net viennent du XBRL et ne sont affichés que s'ils sont récents. Version beta : le crawler repasse environ toutes les 5 à 10 minutes en semaine (heures d’activité de la SEC), pas à la seconde. Informations à titre indicatif, pas un conseil financier.</p>
 </div>
 
 <script>
@@ -97,12 +97,19 @@ function stats(){
   $("#stats").innerHTML=[[D.count,"rapports crawlés"],[c("10-K"),"10-K annuels"],[c("10-Q"),"10-Q trimestriels"],[c("8-K"),"8-K événements"],[top?money(top.revenue):"—","plus gros revenu ("+(top?esc(top.company.split(" ")[0]):"")+")"]]
    .map(([v,l])=>`<div class="st"><b>${v}</b><span>${l}</span></div>`).join("");
 }
+function tick(){
+  if(!D)return;const m=Math.max(0,Math.round((Date.now()-new Date(D.generated))/60000));
+  $("#snap").textContent="mis à jour il y a "+(m<1?"moins d'1 min":m<60?m+" min":Math.round(m/60)+" h");
+}
+async function refresh(){
+  try{const n=await (await fetch("data.json?t="+Date.now(),{cache:"no-store"})).json();
+    if(n.generated!==D.generated){D=n;stats();render();tick()}}catch(e){}
+}
 async function boot(){
   const T=$("#term");const line=(t,c="")=>{T.insertAdjacentHTML("beforeend",`<div class="${c}">${t}</div>`);T.scrollTop=T.scrollHeight};
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   try{D=await (await fetch("data.json")).json()}catch(e){line("! échec du chargement des données","wn");return}
-  const d=new Date(D.generated);
-  $("#snap").textContent="snapshot "+d.toLocaleString("fr-CA",{dateStyle:"medium",timeStyle:"short"});
+  tick();setInterval(tick,15000);setInterval(refresh,120000);
   const log=[["> init crawler v0.1-beta"],["> cible : sec.gov/EDGAR (public)"],["> GET latest filings 10-K ........ ok","ok"],["> GET latest filings 10-Q ........ ok","ok"],["> GET latest filings 8-K  ........ ok","ok"],
     ["> parse atom → "+D.count+" entrées uniques","ok"],["> enrichissement XBRL (revenus, résultat net) ... ok","ok"],...(D.errors.length?[["! erreurs: "+D.errors.join("; "),"wn"]]:[]),["> terminé. snapshot prêt.","ok"]];
   for(const [t,c] of log){line(esc(t),c);await wait(matchMedia("(prefers-reduced-motion:reduce)").matches?0:260)}
