@@ -1,0 +1,484 @@
+{
+ "generated": "2026-12-20T21:24:08+00:00",
+ "source": "SEC EDGAR (public)",
+ "count": 54,
+ "errors": [],
+ "filings": [
+  {
+   "form": "8-K",
+   "company": "COPART INC",
+   "cik": "0000900075",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/900075/000119312526503454/0001193125-26-503454-index.htm",
+   "updated": "2026-12-18T17:29:59-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "SOAR AI, Inc.",
+   "cik": "0001853070",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1853070/000149315226057509/0001493152-26-057509-index.htm",
+   "updated": "2026-12-18T17:28:42-05:00"
+  },
+  {
+   "form": "10-Q",
+   "company": "INNSUITES HOSPITALITY TRUST",
+   "cik": "0000082473",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/82473/000149315226057506/0001493152-26-057506-index.htm",
+   "updated": "2026-12-18T17:27:52-05:00",
+   "revenue": 2086159,
+   "period_end": "2026-10-31",
+   "period_days": 91,
+   "net_income": 85498
+  },
+  {
+   "form": "8-K",
+   "company": "Hess Midstream LP",
+   "cik": "0001789832",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1789832/000119312526503450/0001193125-26-503450-index.htm",
+   "updated": "2026-12-18T17:27:43-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "Aedis Energy Inc.",
+   "cik": "0001883984",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1883984/000143774926040321/0001437749-26-040321-index.htm",
+   "updated": "2026-12-18T17:26:24-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "KULR Technology Group, Inc.",
+   "cik": "0001662684",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1662684/000110465926139208/0001104659-26-139208-index.htm",
+   "updated": "2026-12-18T17:25:27-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "Goldman Sachs Private Credit Corp.",
+   "cik": "0001920145",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526503443/0001193125-26-503443-index.htm",
+   "updated": "2026-12-18T17:23:02-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "BMO 2026-5C17 Mortgage Trust",
+   "cik": "0002155223",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/2155223/000153949726003383/0001539497-26-003383-index.htm",
+   "updated": "2026-12-18T17:21:58-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "Bunker Hill Silver Corp.",
+   "cik": "0001407583",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1407583/000149315226057499/0001493152-26-057499-index.htm",
+   "updated": "2026-12-18T17:21:23-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "Oxford Square Capital Corp.",
+   "cik": "0001259429",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1259429/000121390026130998/0001213900-26-130998-index.htm",
+   "updated": "2026-12-18T17:19:59-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "Nuvve Holding Corp.",
+   "cik": "0001836875",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1836875/000183687526000104/0001836875-26-000104-index.htm",
+   "updated": "2026-12-18T17:19:31-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "Playboy, Inc.",
+   "cik": "0001803914",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803914/000162828026080488/0001628280-26-080488-index.htm",
+   "updated": "2026-12-18T17:19:06-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "SCHOLASTIC CORP",
+   "cik": "0000866729",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/866729/000119312526503438/0001193125-26-503438-index.htm",
+   "updated": "2026-12-18T17:18:00-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "Prelude Therapeutics Inc",
+   "cik": "0001678660",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1678660/000119312526503436/0001193125-26-503436-index.htm",
+   "updated": "2026-12-18T17:17:26-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "LIS Technologies Inc",
+   "cik": "0001973276",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057491/0001493152-26-057491-index.htm",
+   "updated": "2026-12-18T17:15:46-05:00"
+  },
+  {
+   "form": "10-Q",
+   "company": "ProtoKinetix, Inc.",
+   "cik": "0001128189",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1128189/000107997326001643/0001079973-26-001643-index.htm",
+   "updated": "2026-12-18T17:15:40-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "Valion Bio, Inc.",
+   "cik": "0001787740",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1787740/000168316826009678/0001683168-26-009678-index.htm",
+   "updated": "2026-12-18T17:15:37-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "Healthcare Triangle, Inc.",
+   "cik": "0001839285",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390026130992/0001213900-26-130992-index.htm",
+   "updated": "2026-12-18T17:15:23-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "Tonix Pharmaceuticals Holding Corp.",
+   "cik": "0001430306",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1430306/000149315226057490/0001493152-26-057490-index.htm",
+   "updated": "2026-12-18T17:15:16-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "DIRTT ENVIRONMENTAL SOLUTIONS LTD",
+   "cik": "0001340476",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1340476/000119312526503428/0001193125-26-503428-index.htm",
+   "updated": "2026-12-18T17:15:14-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "T1 Energy Inc.",
+   "cik": "0001992243",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000121390026130989/0001213900-26-130989-index.htm",
+   "updated": "2026-12-18T17:14:55-05:00"
+  },
+  {
+   "form": "8-K",
+   "company": "OLENOX INDUSTRIES INC.",
+   "cik": "0001023994",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1023994/000121390026130985/0001213900-26-130985-index.htm",
+   "updated": "2026-12-18T17:14:30-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "Toll Brothers, Inc.",
+   "cik": "0000794170",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/794170/000079417026000130/0000794170-26-000130-index.htm",
+   "updated": "2026-12-18T16:33:32-05:00",
+   "revenue": 10969500000,
+   "period_end": "2026-10-31",
+   "period_days": 364,
+   "net_income": 1133044000
+  },
+  {
+   "form": "10-K",
+   "company": "Forward Industries, Inc.",
+   "cik": "0000038264",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316826009669/0001683168-26-009669-index.htm",
+   "updated": "2026-12-18T16:30:56-05:00",
+   "revenue": 53598643,
+   "period_end": "2026-09-30",
+   "period_days": 364,
+   "net_income": -548007092
+  },
+  {
+   "form": "10-K",
+   "company": "Outlook Therapeutics, Inc.",
+   "cik": "0001649989",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1649989/000110465926139146/0001104659-26-139146-index.htm",
+   "updated": "2026-12-18T16:21:56-05:00",
+   "revenue": 1413535,
+   "period_end": "2025-09-30",
+   "period_days": 364,
+   "net_income": -62424863
+  },
+  {
+   "form": "10-Q",
+   "company": "BLACKBERRY Ltd",
+   "cik": "0001070235",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000166/0001070235-26-000166-index.htm",
+   "updated": "2026-12-18T16:17:58-05:00",
+   "revenue": 163700000,
+   "period_end": "2026-11-30",
+   "period_days": 90,
+   "net_income": 19000000
+  },
+  {
+   "form": "10-Q",
+   "company": "AUTOZONE INC",
+   "cik": "0000866787",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/866787/000110465926139127/0001104659-26-139127-index.htm",
+   "updated": "2026-12-18T16:10:54-05:00",
+   "revenue": 4961535000,
+   "period_end": "2026-11-21",
+   "period_days": 83,
+   "net_income": 615760000
+  },
+  {
+   "form": "10-Q",
+   "company": "SCHOLASTIC CORP",
+   "cik": "0000866729",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/866729/000086672926000032/0000866729-26-000032-index.htm",
+   "updated": "2026-12-18T16:06:17-05:00",
+   "revenue": 572900000,
+   "period_end": "2026-11-30",
+   "period_days": 90,
+   "net_income": 62700000
+  },
+  {
+   "form": "10-Q",
+   "company": "Certiplex Corp",
+   "cik": "0001755347",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1755347/000107997326001636/0001079973-26-001636-index.htm",
+   "updated": "2026-12-18T16:03:25-05:00",
+   "revenue": 62081,
+   "period_end": "2026-09-30",
+   "period_days": 91,
+   "net_income": -58320
+  },
+  {
+   "form": "10-Q",
+   "company": "WINNEBAGO INDUSTRIES INC",
+   "cik": "0000107687",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/107687/000162828026080373/0001628280-26-080373-index.htm",
+   "updated": "2026-12-18T16:02:37-05:00",
+   "revenue": 633100000,
+   "period_end": "2026-11-28",
+   "period_days": 90,
+   "net_income": -6200000
+  },
+  {
+   "form": "10-K/A",
+   "company": "LENSAR, Inc.",
+   "cik": "0001320350",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1320350/000119312526503186/0001193125-26-503186-index.htm",
+   "updated": "2026-12-18T16:00:44-05:00"
+  },
+  {
+   "form": "10-Q",
+   "company": "US NUCLEAR CORP.",
+   "cik": "0001543623",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1543623/000121390026130883/0001213900-26-130883-index.htm",
+   "updated": "2026-12-18T15:33:53-05:00",
+   "revenue": 353714,
+   "period_end": "2026-06-30",
+   "period_days": 90,
+   "net_income": -682347
+  },
+  {
+   "form": "10-Q",
+   "company": "BPGC Acquisition Corp.",
+   "cik": "0001841610",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1841610/000118518526006137/0001185185-26-006137-index.htm",
+   "updated": "2026-12-18T12:29:30-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "Magyar Bancorp, Inc.",
+   "cik": "0001337068",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1337068/000117494726001055/0001174947-26-001055-index.htm",
+   "updated": "2026-12-18T11:04:16-05:00"
+  },
+  {
+   "form": "10-Q",
+   "company": "MICRON TECHNOLOGY INC",
+   "cik": "0000723125",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/0000723125-26-000044-index.htm",
+   "updated": "2026-12-17T19:07:14-05:00",
+   "revenue": 63613000000,
+   "period_end": "2026-12-03",
+   "period_days": 90,
+   "net_income": 47211000000
+  },
+  {
+   "form": "10-K/A",
+   "company": "GENCOR INDUSTRIES INC",
+   "cik": "0000064472",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/64472/000119312526501559/0001193125-26-501559-index.htm",
+   "updated": "2026-12-17T17:24:37-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "SYNOPSYS INC",
+   "cik": "0000883241",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000027/0000883241-26-000027-index.htm",
+   "updated": "2026-12-17T17:21:31-05:00"
+  },
+  {
+   "form": "10-Q",
+   "company": "CapForce Inc.",
+   "cik": "0001293818",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1293818/000182912626013566/0001829126-26-013566-index.htm",
+   "updated": "2026-12-17T17:20:34-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "HEICO CORP",
+   "cik": "0000046619",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/46619/000004661926000025/0000046619-26-000025-index.htm",
+   "updated": "2026-12-17T16:53:26-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "Mission Produce, Inc.",
+   "cik": "0001802974",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802974/000180297426000055/0001802974-26-000055-index.htm",
+   "updated": "2026-12-17T16:17:19-05:00"
+  },
+  {
+   "form": "10-K/A",
+   "company": "IES Holdings, Inc.",
+   "cik": "0001048268",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1048268/000104826826000215/0001048268-26-000215-index.htm",
+   "updated": "2026-12-17T16:16:53-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "Keysight Technologies, Inc.",
+   "cik": "0001601046",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1601046/000160104626000049/0001601046-26-000049-index.htm",
+   "updated": "2026-12-17T16:12:24-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "Good Times Restaurants Inc.",
+   "cik": "0000825324",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/825324/000121465926015579/0001214659-26-015579-index.htm",
+   "updated": "2026-12-17T16:08:46-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "FUELCELL ENERGY INC",
+   "cik": "0000886128",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465926138447/0001104659-26-138447-index.htm",
+   "updated": "2026-12-17T16:06:16-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "FLANIGANS ENTERPRISES INC",
+   "cik": "0000012040",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/12040/000117494726001052/0001174947-26-001052-index.htm",
+   "updated": "2026-12-17T16:02:39-05:00"
+  },
+  {
+   "form": "10-Q",
+   "company": "GENERAL MILLS INC",
+   "cik": "0000040704",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/40704/000162828026080045/0001628280-26-080045-index.htm",
+   "updated": "2026-12-17T16:02:36-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "PISMO COAST VILLAGE INC",
+   "cik": "0000216877",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/216877/000106299326006598/0001062993-26-006598-index.htm",
+   "updated": "2026-12-17T15:45:18-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "ABM INDUSTRIES INC /DE/",
+   "cik": "0000771497",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/771497/000077149726000016/0000771497-26-000016-index.htm",
+   "updated": "2026-12-17T14:30:32-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "OPTICAL CABLE CORP",
+   "cik": "0001000230",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1000230/000143774926040129/0001437749-26-040129-index.htm",
+   "updated": "2026-12-17T13:00:46-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "PHOTRONICS INC",
+   "cik": "0000810136",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/810136/000114036126048501/0001140361-26-048501-index.htm",
+   "updated": "2026-12-17T13:00:01-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "DEERE JOHN CAPITAL CORP",
+   "cik": "0000027673",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/27673/000110465926138290/0001104659-26-138290-index.htm",
+   "updated": "2026-12-17T11:59:53-05:00"
+  },
+  {
+   "form": "10-K",
+   "company": "DEERE & CO",
+   "cik": "0000315189",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926138268/0001104659-26-138268-index.htm",
+   "updated": "2026-12-17T11:13:02-05:00"
+  },
+  {
+   "form": "10-Q",
+   "company": "ALEXANDER TECH CORP",
+   "cik": "0001347491",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1347491/000215954126000051/0002159541-26-000051-index.htm",
+   "updated": "2026-12-17T09:11:18-05:00"
+  },
+  {
+   "form": "10-Q",
+   "company": "Accenture plc",
+   "cik": "0001467373",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/0001467373-26-000057-index.htm",
+   "updated": "2026-12-17T06:43:32-05:00"
+  }
+ ]
+}

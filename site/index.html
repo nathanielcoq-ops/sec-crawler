@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEC//CRAWLER beta</title>
+<meta name="claude:search" content="Terminal de crawler style hacker qui affiche les derniers rapports financiers publics (10-K, 10-Q, 8-K) déposés à la SEC américaine, avec revenus et résultat net quand ils sont disponibles. On peut filtrer par type de rapport et chercher une entreprise. Aussi appelé scanner EDGAR ou dashboard de filings.">
+<style>
+:root{--bg:#050805;--fg:#39ff88;--dim:#1f8a4c;--mut:#4a6b57;--warn:#ffb000;--bad:#ff4d6d;--line:#123a22}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<style>
+#rain{position:fixed;inset:0;width:100%;height:100%;opacity:.13;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px}
+h1{margin:0;font-size:20px;letter-spacing:.08em;text-shadow:0 0 8px rgba(57,255,136,.55)}
+h1 small{color:var(--warn);font-size:11px;border:1px solid var(--warn);padding:1px 6px;margin-left:8px;vertical-align:middle}
+.meta{color:var(--mut);font-size:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fg);margin-right:6px;box-shadow:0 0 8px var(--fg);animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+</style>
+<div class="wrap">
+<header>
+  <h1>SEC//CRAWLER<small>BETA</small></h1>
+  <div class="meta"><span class="dot"></span><span id="snap">chargement…</span></div>
+</header>
+
+<style>
+#term{margin:14px 0;border:1px solid var(--line);background:rgba(0,12,4,.82);padding:10px 12px;height:150px;overflow:hidden;font-size:12px;color:var(--dim)}
+#term .ok{color:var(--fg)} #term .wn{color:var(--warn)}
+.cur::after{content:"█";animation:b 1s infinite}
+</style>
+<div id="term" role="log" aria-label="Journal du crawler"></div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.st{border:1px solid var(--line);background:rgba(0,12,4,.82);padding:8px 12px}
+.st b{display:block;font-size:22px;text-shadow:0 0 6px rgba(57,255,136,.4)}
+.st span{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+</style>
+<div class="stats" id="stats"></div>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.bar input{flex:1;min-width:180px;background:#020402;color:var(--fg);border:1px solid var(--line);padding:8px 10px;font:inherit;outline:none}
+.bar input:focus{border-color:var(--fg)}
+.bar button{background:transparent;color:var(--dim);border:1px solid var(--line);padding:8px 12px;font:inherit;cursor:pointer}
+.bar button:hover{color:var(--fg);border-color:var(--dim)}
+.bar button.on{color:#021;background:var(--fg);border-color:var(--fg)}
+.tw{overflow-x:auto;border:1px solid var(--line);background:rgba(0,12,4,.82)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #0b2416;white-space:nowrap}
+th{color:var(--mut);font-weight:400;font-size:11px;text-transform:uppercase;letter-spacing:.1em;position:sticky;top:0;background:#030a05;cursor:pointer}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#0a2014}
+td.co{white-space:normal;max-width:330px}
+.f{padding:1px 6px;border:1px solid var(--dim);font-size:11px}
+.f.k{color:var(--warn);border-color:var(--warn)} .f.e{color:var(--mut);border-color:var(--line)}
+.neg{color:var(--bad)} a{color:var(--fg)}
+.foot{margin-top:14px;color:var(--mut);font-size:11px}
+</style>
+<div class="bar">
+  <input id="q" placeholder="> chercher une entreprise…" autocomplete="off" aria-label="Chercher une entreprise">
+  <button data-f="ALL" class="on">TOUS</button><button data-f="10-K">10-K</button><button data-f="10-Q">10-Q</button><button data-f="8-K">8-K</button><button id="fin">AVEC CHIFFRES</button>
+</div>
+<div class="tw"><table>
+  <thead><tr><th data-s="updated">Déposé</th><th data-s="form">Type</th><th data-s="company">Entreprise</th><th data-s="revenue">Revenus</th><th data-s="net_income">Résultat net</th><th data-s="period_end">Période</th><th>Doc</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table></div>
+<p class="foot">Source : SEC EDGAR (données publiques). Revenus et résultat net viennent du XBRL et ne sont affichés que s'ils sont récents. Version beta : snapshot de la dernière exécution du crawler, pas un flux continu. Informations à titre indicatif, pas un conseil financier.</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let D=null,filt="ALL",onlyFin=false,sortK="updated",dir=-1;
+const money=v=>{if(v==null)return"—";const a=Math.abs(v),s=v<0?"-":"";
+  return s+(a>=1e9?(a/1e9).toFixed(2)+" G$":a>=1e6?(a/1e6).toFixed(1)+" M$":a>=1e3?(a/1e3).toFixed(0)+" k$":a+" $")};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  let r=D.filings.filter(x=>(filt==="ALL"||x.form===filt)&&(!onlyFin||x.revenue!=null)&&(!q||x.company.toLowerCase().includes(q)));
+  r.sort((a,b)=>{const A=a[sortK],B=b[sortK];if(A==null)return 1;if(B==null)return -1;return(A>B?1:A<B?-1:0)*dir});
+  $("#rows").innerHTML=r.map(x=>`<tr><td>${esc(x.filed)}</td><td><span class="f ${x.form==="10-K"?"k":x.form==="8-K"?"e":""}">${esc(x.form)}</span></td>
+   <td class="co">${esc(x.company)}</td><td class="n">${money(x.revenue)}</td><td class="n ${x.net_income<0?"neg":""}">${money(x.net_income)}</td>
+   <td>${x.period_end?esc(x.period_end)+" ("+(x.period_days>200?"an":"trim.")+")":"—"}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">ouvrir ↗</a></td></tr>`).join("")
+   ||`<tr><td colspan="7">aucun résultat</td></tr>`;
+}
+function stats(){
+  const c=f=>D.filings.filter(x=>x.form===f).length,fin=D.filings.filter(x=>x.revenue!=null);
+  const top=fin.slice().sort((a,b)=>b.revenue-a.revenue)[0];
+  $("#stats").innerHTML=[[D.count,"rapports crawlés"],[c("10-K"),"10-K annuels"],[c("10-Q"),"10-Q trimestriels"],[c("8-K"),"8-K événements"],[top?money(top.revenue):"—","plus gros revenu ("+(top?esc(top.company.split(" ")[0]):"")+")"]]
+   .map(([v,l])=>`<div class="st"><b>${v}</b><span>${l}</span></div>`).join("");
+}
+async function boot(){
+  const T=$("#term");const line=(t,c="")=>{T.insertAdjacentHTML("beforeend",`<div class="${c}">${t}</div>`);T.scrollTop=T.scrollHeight};
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  try{D=await (await fetch("data.json")).json()}catch(e){line("! échec du chargement des données","wn");return}
+  const d=new Date(D.generated);
+  $("#snap").textContent="snapshot "+d.toLocaleString("fr-CA",{dateStyle:"medium",timeStyle:"short"});
+  const log=[["> init crawler v0.1-beta"],["> cible : sec.gov/EDGAR (public)"],["> GET latest filings 10-K ........ ok","ok"],["> GET latest filings 10-Q ........ ok","ok"],["> GET latest filings 8-K  ........ ok","ok"],
+    ["> parse atom → "+D.count+" entrées uniques","ok"],["> enrichissement XBRL (revenus, résultat net) ... ok","ok"],...(D.errors.length?[["! erreurs: "+D.errors.join("; "),"wn"]]:[]),["> terminé. snapshot prêt.","ok"]];
+  for(const [t,c] of log){line(esc(t),c);await wait(matchMedia("(prefers-reduced-motion:reduce)").matches?0:260)}
+  T.lastElementChild.classList.add("cur");
+  stats();render();
+}
+$("#q").addEventListener("input",()=>D&&render());
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));render()});
+$("#fin").onclick=e=>{onlyFin=!onlyFin;e.target.classList.toggle("on",onlyFin);render()};
+document.querySelectorAll("th[data-s]").forEach(h=>h.onclick=()=>{const k=h.dataset.s;dir=sortK===k?-dir:-1;sortK=k;render()});
+boot();
+
+// pluie "matrix" légère
+(()=>{const c=$("#rain"),x=c.getContext("2d");let w,h,cols,y;
+ const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/16);y=Array.from({length:cols},()=>Math.random()*h/16)};rs();addEventListener("resize",rs);
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ setInterval(()=>{x.fillStyle="rgba(5,8,5,.12)";x.fillRect(0,0,w,h);x.fillStyle="#39ff88";x.font="14px monospace";
+  y.forEach((v,i)=>{x.fillText(String.fromCharCode(0x30A0+Math.random()*60|0),i*16,v*16);y[i]=v*16>h&&Math.random()>.975?0:v+1})},70)})();
+</script>
+</body>
+</html>
