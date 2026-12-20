@@ -42,6 +42,7 @@ h1 small{font:500 10px var(--serif);letter-spacing:.2em;color:#ff7a96;border:1px
   <div class="brand"><svg class="eye" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 20Q20 2 38 20Q20 38 2 20Z" fill="#14040a" stroke="#ff2d55" stroke-width="1.6"/><circle cx="20" cy="20" r="7.4" fill="#ff2d55"/><circle cx="20" cy="20" r="7.4" fill="none" stroke="#ffb3c2" stroke-width=".6" opacity=".6"/><ellipse cx="20" cy="20" rx="1.7" ry="6.6" fill="#06020a"/></svg><div><h1>SEC//CRAWLER<small>BETA</small></h1><div class="tag">Elle lit tout. Rien ne lui échappe.</div></div></div>
   <div class="meta"><span class="dot"></span><span id="snap">chargement…</span></div>
 </header>
+<div class="tkbar" id="tkbar" hidden><div class="tk-label">ALERTES</div><div class="tk-track"><div class="tk-inner" id="tkInner"></div></div></div>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);grid-template-rows:410px;gap:12px;margin:14px 0}
@@ -80,6 +81,62 @@ h1 small{font:500 10px var(--serif);letter-spacing:.2em;color:#ff7a96;border:1px
 </div></div>
 
 <style>
+.tkbar{display:flex;align-items:stretch;margin:12px 0 0;border:1px solid var(--line);background:rgba(10,3,14,.85);overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.tkbar[hidden]{display:none}
+.tk-label{flex:none;padding:7px 14px;font:700 10px var(--serif);letter-spacing:.24em;color:#fff;background:linear-gradient(180deg,#d41f46,#8f1230);display:flex;align-items:center;box-shadow:0 0 18px rgba(255,45,85,.5);z-index:1}
+.tk-track{position:relative;overflow:hidden;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-inner{display:inline-flex;white-space:nowrap;animation:tk var(--tkdur,60s) linear infinite;padding:7px 0}
+.tkbar:hover .tk-inner{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tk{display:inline-flex;align-items:center;gap:9px;padding:0 28px;font-size:12px;color:#e6d4de;text-decoration:none}
+.tk b{font:700 9px var(--serif);letter-spacing:.18em;padding:2px 7px;border:1px solid}
+.tk.critique b{color:#ff3b61;border-color:#ff3b61;box-shadow:0 0 10px rgba(255,59,97,.55);animation:b 1.3s infinite}
+.tk.important b{color:#ff7ad9;border-color:#ff7ad9}
+.tk.info b{color:#8be9ff;border-color:#8be9ff}
+.tk em{color:var(--mut);font-style:normal}
+@media (prefers-reduced-motion:reduce){.tk-track{overflow-x:auto}.tk-inner{padding-right:20px}}
+.duo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;margin:14px 0}
+@media (max-width:900px){.duo{grid-template-columns:1fr}}
+.pn{border:1px solid var(--line);background:var(--panel);padding:12px 14px 14px;box-shadow:0 14px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,140,170,.06);min-width:0}
+h2.sec{margin:0 0 10px;font:700 13px var(--serif);letter-spacing:.24em;text-transform:uppercase;color:#f4e6ee;text-shadow:0 0 12px rgba(255,45,85,.45);display:flex;align-items:baseline;gap:12px}
+h2.sec small{font:400 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--mut);text-shadow:none;text-transform:none}
+.alerts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.alerts{grid-template-columns:1fr}}
+.al{--c:#8be9ff;--cg:rgba(139,233,255,.28);position:relative;display:block;padding:9px 11px 10px 15px;border:1px solid var(--line);background:rgba(8,2,12,.72);color:inherit;text-decoration:none;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+.al.important{--c:#ff7ad9;--cg:rgba(255,122,217,.3)}
+.al.critique{--c:#ff3b61;--cg:rgba(255,59,97,.4);animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 20px var(--cg)}}
+.al::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.al:hover{border-color:var(--c);box-shadow:0 0 22px var(--cg);transform:translateY(-1px)}
+.al-top{display:flex;gap:9px;align-items:center;font-size:10px;color:var(--mut)}
+.pill{font:700 9px var(--serif);letter-spacing:.16em;color:var(--c);border:1px solid var(--c);padding:1px 6px}
+.al-t{font:600 13px/1.3 var(--serif);color:#f4e6ee;margin:7px 0 2px}
+.al-c{font-size:12px;color:var(--c)}
+.al-d{font-size:11px;color:var(--dim);margin-top:5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{margin-top:10px;background:transparent;color:var(--dim);border:1px solid var(--line);padding:6px 12px;font:inherit;font-size:11px;letter-spacing:.08em;cursor:pointer;transition:all .2s}
+.more:hover{color:#fff;border-color:var(--ac);box-shadow:0 0 12px rgba(255,45,85,.3)}
+.more[hidden]{display:none}
+.empty{color:var(--mut);font-size:12px;padding:8px 0}
+.sum{display:flex;justify-content:space-between;font:700 11px var(--serif);letter-spacing:.1em;margin-bottom:6px}
+.bar2{height:6px;background:#2a0f1e;display:flex;margin-bottom:10px;overflow:hidden}
+.bar2 i{display:block;height:100%}
+.ins{display:flex;flex-direction:column;gap:6px;max-height:352px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#5a1530 #0a0310;padding-right:2px}
+.in{--c:#8be9ff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--c);background:rgba(8,2,12,.72);color:inherit;text-decoration:none;transition:box-shadow .2s,border-color .2s}
+.in.vente{--c:#ff3b61}
+.in:hover{border-color:var(--c);box-shadow:0 0 14px var(--c)}
+.in .l1{color:#f4e6ee;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.in .l1 span{color:var(--mut)}
+.in .l2{color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.in .v{font:700 14px var(--serif);color:var(--c);text-align:right;text-shadow:0 0 10px var(--c)}
+.in .s{font-size:10px;color:var(--mut);text-align:right;letter-spacing:.04em}
+</style>
+<div class="duo">
+<section class="pn"><h2 class="sec">Alertes <small id="alertCount"></small></h2><div class="alerts" id="alerts"></div><button class="more" id="moreAl" hidden>Voir tout</button></section>
+<section class="pn"><h2 class="sec">Initiés <small>achats et ventes de dirigeants · Form 4</small></h2><div id="insSum"></div><div class="ins" id="ins"></div></section>
+</div>
+<h2 class="sec" style="margin:20px 0 10px">Tous les rapports <small>10-K · 10-Q · 8-K</small></h2>
+
+<style>
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .bar input{flex:1;min-width:180px;background:rgba(8,2,12,.9);color:var(--fg);border:1px solid var(--line);padding:9px 12px;font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
 .bar input::placeholder{color:var(--mut)}
@@ -108,7 +165,7 @@ td.co{white-space:normal;max-width:330px;color:#f1e3ec}
   <thead><tr><th data-s="updated">Déposé</th><th data-s="form">Type</th><th data-s="company">Entreprise</th><th data-s="revenue">Revenus</th><th data-s="net_income">Résultat net</th><th data-s="period_end">Période</th><th>Doc</th></tr></thead>
   <tbody id="rows"></tbody>
 </table></div>
-<p class="foot">Source : SEC EDGAR (données publiques). Revenus et résultat net viennent du XBRL et ne sont affichés que s'ils sont récents. Version beta : le crawler repasse environ toutes les 5 à 10 minutes en semaine (heures d’activité de la SEC), pas à la seconde. Informations à titre indicatif, pas un conseil financier.</p>
+<p class="foot">Source : SEC EDGAR (données publiques). Revenus et résultat net viennent du XBRL et ne sont affichés que s'ils sont récents. Les alertes sont classées automatiquement par des règles simples (type d’événement déclaré, chiffres, achats de dirigeants) : elles signalent des dépôts à lire, pas des recommandations. Version beta : le crawler repasse environ toutes les 5 à 10 minutes en semaine (heures d’activité de la SEC), pas à la seconde. Informations à titre indicatif, pas un conseil financier.</p>
 </div>
 
 <script>
@@ -133,13 +190,34 @@ function stats(){
   $("#stats").innerHTML=[[D.count,"rapports crawlés"],[c("10-K"),"10-K annuels"],[c("10-Q"),"10-Q trimestriels"],[c("8-K"),"8-K événements"],[top?money(top.revenue):"—","top revenu : "+(top?esc(top.company.split(" ")[0]):"")]]
    .map(([v,l])=>`<div class="st"><b>${v}</b><span>${l}</span></div>`).join("");
 }
+
+const SEVL={critique:"CRITIQUE",important:"IMPORTANT",info:"INFO"};let showAll=false;
+function renderAlerts(){
+  const A=D.alerts||[];$("#alertCount").textContent=A.length?A.length+" détectée"+(A.length>1?"s":"")+" · classées par gravité":"";
+  const list=showAll?A:A.slice(0,6);
+  $("#alerts").innerHTML=list.map(a=>`<a class="al ${a.sev}" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="al-top"><span class="pill">${SEVL[a.sev]}</span><span>${esc(a.form)}</span><span>${esc(a.filed)}</span></div><div class="al-t">${esc(a.title)}</div><div class="al-c">${esc(a.company)}</div>${a.detail?`<div class="al-d">${esc(a.detail)}</div>`:""}</a>`).join("")||`<div class="empty">Aucune alerte pour le moment.</div>`;
+  const b=$("#moreAl");b.hidden=A.length<=6;b.textContent=showAll?"Réduire":"Voir tout ("+A.length+")";
+}
+function renderIns(){
+  const I=D.insiders||[],buy=I.filter(r=>r.side==="achat").reduce((s,r)=>s+r.value,0),sell=I.filter(r=>r.side==="vente").reduce((s,r)=>s+r.value,0),tot=buy+sell||1;
+  $("#insSum").innerHTML=I.length?`<div class="sum"><span style="color:#8be9ff">ACHATS ${money(buy)}</span><span style="color:#ff3b61">VENTES ${money(sell)}</span></div><div class="bar2"><i style="width:${buy/tot*100}%;background:#8be9ff"></i><i style="width:${sell/tot*100}%;background:#ff3b61"></i></div>`:"";
+  $("#ins").innerHTML=I.map(r=>`<a class="in ${r.side}" href="${esc(r.url)}" target="_blank" rel="noopener"><div class="l1">${esc(r.issuer)}${r.symbol?` <span>(${esc(r.symbol)})</span>`:""}</div><div class="v">${money(r.value)}</div><div class="l2">${esc(r.owner)}${r.role?" · "+esc(r.role):""}</div><div class="s">${r.side.toUpperCase()} · ${r.shares.toLocaleString("fr-CA")} @ ${r.price} $</div></a>`).join("")||`<div class="empty">Aucune transaction notable pour le moment.</div>`;
+}
+function buildTicker(){
+  const A=(D.alerts||[]).slice(0,10),bar=$("#tkbar");bar.hidden=!A.length;if(!A.length)return;
+  const one=A.map(a=>`<a class="tk ${a.sev}" href="${esc(a.url)}" target="_blank" rel="noopener"><b>${SEVL[a.sev]}</b>${esc(a.company)}<em>—</em>${esc(a.title)}</a>`).join("");
+  const inner=$("#tkInner");inner.innerHTML=one+one;
+  requestAnimationFrame(()=>inner.style.setProperty("--tkdur",Math.max(25,inner.scrollWidth/2/55)+"s"));
+}
+function extra(){renderAlerts();renderIns();buildTicker()}
+$("#moreAl").onclick=()=>{showAll=!showAll;renderAlerts()};
 function tick(){
   if(!D)return;const m=Math.max(0,Math.round((Date.now()-new Date(D.generated))/60000));
   $("#snap").textContent="mis à jour il y a "+(m<1?"moins d'1 min":m<60?m+" min":Math.round(m/60)+" h");
 }
 async function refresh(){
   try{const n=await (await fetch("data.json?t="+Date.now(),{cache:"no-store"})).json();
-    if(n.generated!==D.generated){D=n;stats();render();tick()}}catch(e){}
+    if(n.generated!==D.generated){D=n;stats();render();extra();tick()}}catch(e){}
 }
 async function boot(){
   const T=$("#term");const line=(t,c="")=>{T.insertAdjacentHTML("beforeend",`<div class="${c}">${t}</div>`);T.scrollTop=T.scrollHeight};
@@ -157,7 +235,7 @@ async function boot(){
     T.lastElementChild.classList.add("cur");
     T.scrollTop=stick?T.scrollHeight:keep;
   };
-  stats();render();
+  stats();render();extra();
 }
 $("#q").addEventListener("input",()=>D&&render());
 document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));render()});

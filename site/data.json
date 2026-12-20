@@ -1,8 +1,341 @@
 {
- "generated": "2026-12-20T22:44:53+00:00",
+ "generated": "2026-12-20T23:11:57+00:00",
  "source": "SEC EDGAR (public)",
  "count": 54,
  "errors": [],
+ "alerts": [
+  {
+   "company": "OLENOX INDUSTRIES INC.",
+   "form": "8-K",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1023994/000121390026130985/0001213900-26-130985-index.htm",
+   "updated": "2026-12-18T17:14:30-05:00",
+   "sev": "critique",
+   "kind": "evenement",
+   "code": "4.02",
+   "title": "Les états financiers passés ne sont plus fiables (correction)",
+   "detail": "Sujets déclarés : Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review"
+  },
+  {
+   "company": "ALEXANDER TECH CORP",
+   "form": "10-Q",
+   "filed": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1347491/000215954126000051/0002159541-26-000051-index.htm",
+   "updated": "2026-12-17T09:11:18-05:00",
+   "sev": "critique",
+   "kind": "risque",
+   "title": "Doute sur la continuité d'exploitation",
+   "detail": "Le rapport mentionne un « going concern » : l'entreprise pourrait ne pas tenir 12 mois."
+  },
+  {
+   "company": "DELTA AIR LINES, INC.",
+   "form": "4",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/0001193125-26-503585-index.htm",
+   "updated": "2026-12-18T20:54:04-05:00",
+   "sev": "important",
+   "kind": "initie",
+   "title": "Achat d'initié : 308.4 M$",
+   "detail": "BERKSHIRE HATHAWAY INC (Actionnaire > 10 %) : 3 815 762 actions à 80.83 $."
+  },
+  {
+   "company": "SOAR AI, Inc.",
+   "form": "8-K",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1853070/000149315226057509/0001493152-26-057509-index.htm",
+   "updated": "2026-12-18T17:28:42-05:00",
+   "sev": "important",
+   "kind": "evenement",
+   "code": "4.01",
+   "title": "Changement d'auditeur",
+   "detail": "previously reported in the Current Report on Form 8-K filed with the Securities and Exchange Commission (the “SEC”) on April"
+  },
+  {
+   "company": "Hess Midstream LP",
+   "form": "8-K",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1789832/000119312526503450/0001193125-26-503450-index.htm",
+   "updated": "2026-12-18T17:27:43-05:00",
+   "sev": "important",
+   "kind": "evenement",
+   "code": "1.02",
+   "title": "Fin d'un accord important",
+   "detail": "Sujets déclarés : Entry into a Material Definitive Agreement · Termination of a Material Definitive Agreement · Creation of a Direct Financial Obligation or an Obligation under an Off-Bala"
+  },
+  {
+   "company": "KULR Technology Group, Inc.",
+   "form": "8-K",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1662684/000110465926139208/0001104659-26-139208-index.htm",
+   "updated": "2026-12-18T17:25:27-05:00",
+   "sev": "important",
+   "kind": "evenement",
+   "code": "5.02",
+   "title": "Mouvement parmi les dirigeants",
+   "detail": "Sujets déclarés : Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers: Compensatory Arrangements of Certain Officers"
+  },
+  {
+   "company": "Healthcare Triangle, Inc.",
+   "form": "8-K",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390026130992/0001213900-26-130992-index.htm",
+   "updated": "2026-12-18T17:15:23-05:00",
+   "sev": "important",
+   "kind": "evenement",
+   "code": "5.02",
+   "title": "Mouvement parmi les dirigeants",
+   "detail": "Sujets déclarés : Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers: Compensatory Arrangements of Certain Officers"
+  },
+  {
+   "company": "Forward Industries, Inc.",
+   "form": "10-K",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316826009669/0001683168-26-009669-index.htm",
+   "updated": "2026-12-18T16:30:56-05:00",
+   "sev": "important",
+   "kind": "finance",
+   "title": "Grosse perte nette",
+   "detail": "Perte de 548.0 M$ pour 53.6 M$ de revenus sur l'année (10 fois les revenus)."
+  },
+  {
+   "company": "Outlook Therapeutics, Inc.",
+   "form": "10-K",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1649989/000110465926139146/0001104659-26-139146-index.htm",
+   "updated": "2026-12-18T16:21:56-05:00",
+   "sev": "important",
+   "kind": "finance",
+   "title": "Grosse perte nette",
+   "detail": "Perte de 62.4 M$ pour 1.4 M$ de revenus sur l'année (44 fois les revenus)."
+  },
+  {
+   "company": "Certiplex Corp",
+   "form": "10-Q",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1755347/000107997326001636/0001079973-26-001636-index.htm",
+   "updated": "2026-12-18T16:03:25-05:00",
+   "sev": "important",
+   "kind": "finance",
+   "title": "Grosse perte nette",
+   "detail": "Perte de 58 k$ pour 62 k$ de revenus sur le trimestre (-94 %)."
+  },
+  {
+   "company": "US NUCLEAR CORP.",
+   "form": "10-Q",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1543623/000121390026130883/0001213900-26-130883-index.htm",
+   "updated": "2026-12-18T15:33:53-05:00",
+   "sev": "important",
+   "kind": "finance",
+   "title": "Grosse perte nette",
+   "detail": "Perte de 682 k$ pour 354 k$ de revenus sur le trimestre (-193 %)."
+  },
+  {
+   "company": "COPART INC",
+   "form": "8-K",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/900075/000119312526503454/0001193125-26-503454-index.htm",
+   "updated": "2026-12-18T17:29:59-05:00",
+   "sev": "info",
+   "kind": "evenement",
+   "code": "1.01",
+   "title": "Accord important signé",
+   "detail": "Montant cité : $1,750.0 million · On December 18, 2026, Copart, Inc. (“ Copart ”) entered into a Senior Term Loan Credit Agreement (the “ Term Loan Credit Agreement ”) by and among Copart, certain…"
+  },
+  {
+   "company": "Aedis Energy Inc.",
+   "form": "8-K",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1883984/000143774926040321/0001437749-26-040321-index.htm",
+   "updated": "2026-12-18T17:26:24-05:00",
+   "sev": "info",
+   "kind": "evenement",
+   "code": "1.01",
+   "title": "Accord important signé",
+   "detail": "Montant cité : $1,250,000 · On December 15, 2026, Aedis Energy Inc., a Delaware corporation (the “Company”), entered into a subscription agreement (the “Subscription Agreement”) with an accredited…"
+  },
+  {
+   "company": "Goldman Sachs Private Credit Corp.",
+   "form": "8-K",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526503443/0001193125-26-503443-index.htm",
+   "updated": "2026-12-18T17:23:02-05:00",
+   "sev": "info",
+   "kind": "evenement",
+   "code": "3.02",
+   "title": "Vente d'actions non enregistrée",
+   "detail": "Sujets déclarés : Unregistered Sales of Equity Securities"
+  },
+  {
+   "company": "Bunker Hill Silver Corp.",
+   "form": "8-K",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1407583/000149315226057499/0001493152-26-057499-index.htm",
+   "updated": "2026-12-18T17:21:23-05:00",
+   "sev": "info",
+   "kind": "evenement",
+   "code": "1.01",
+   "title": "Accord important signé",
+   "detail": "Sujets déclarés : Entry into a Material Definitive Agreement"
+  },
+  {
+   "company": "Playboy, Inc.",
+   "form": "8-K",
+   "filed": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803914/000162828026080488/0001628280-26-080488-index.htm",
+   "updated": "2026-12-18T17:19:06-05:00",
+   "sev": "info",
+   "kind": "evenement",
+   "code": "1.01",
+   "title": "Accord important signé",
+   "detail": "Amendment No. 9 to the Company’s Amended and Restated Credit and Guaranty Agreement"
+  }
+ ],
+ "insiders": [
+  {
+   "side": "achat",
+   "issuer": "DELTA AIR LINES, INC.",
+   "symbol": "DAL",
+   "owner": "BERKSHIRE HATHAWAY INC",
+   "role": "Actionnaire > 10 %",
+   "value": 308416553,
+   "shares": 3815762,
+   "price": 80.83,
+   "date": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/0001193125-26-503585-index.htm",
+   "updated": "2026-12-18T20:54:04-05:00"
+  },
+  {
+   "side": "vente",
+   "issuer": "PubMatic, Inc.",
+   "symbol": "PUBM",
+   "owner": "Goel Rajeev K.",
+   "role": "CHIEF EXECUTIVE OFFICER",
+   "value": 1162385,
+   "shares": 50495,
+   "price": 23.02,
+   "date": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1833511/000183351126000045/0001833511-26-000045-index.htm",
+   "updated": "2026-12-18T21:15:45-05:00"
+  },
+  {
+   "side": "vente",
+   "issuer": "QVC Group, Inc.",
+   "symbol": "QVCG",
+   "owner": "OAKTREE CAPITAL MANAGEMENT LP",
+   "role": "Actionnaire > 10 %",
+   "value": 949319,
+   "shares": 115069,
+   "price": 8.25,
+   "date": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/2161815/000119312526503574/0001193125-26-503574-index.htm",
+   "updated": "2026-12-18T20:17:56-05:00"
+  },
+  {
+   "side": "vente",
+   "issuer": "Arcus Biosciences, Inc.",
+   "symbol": "RCUS",
+   "owner": "ROSEN TERRY J",
+   "role": "Chief Executive Officer",
+   "value": 921224,
+   "shares": 55393,
+   "price": 16.63,
+   "date": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1724521/000118247326000013/0001182473-26-000013-index.htm",
+   "updated": "2026-12-18T20:21:54-05:00"
+  },
+  {
+   "side": "vente",
+   "issuer": "UNIVERSAL INSURANCE HOLDINGS, INC.",
+   "symbol": "UVE",
+   "owner": "DOWNES SEAN P",
+   "role": "Executive Chairman",
+   "value": 892040,
+   "shares": 20000,
+   "price": 44.6,
+   "date": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1287040/000128704026000019/0001287040-26-000019-index.htm",
+   "updated": "2026-12-18T20:21:12-05:00"
+  },
+  {
+   "side": "vente",
+   "issuer": "TUTOR PERINI CORP",
+   "symbol": "TPC",
+   "owner": "Ariqat Ghassan",
+   "role": "Executive Vice President",
+   "value": 389440,
+   "shares": 4000,
+   "price": 97.36,
+   "date": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1945448/000007754326000244/0000077543-26-000244-index.htm",
+   "updated": "2026-12-18T20:41:30-05:00"
+  },
+  {
+   "side": "vente",
+   "issuer": "Arcus Biosciences, Inc.",
+   "symbol": "RCUS",
+   "owner": "Jaen Juan C.",
+   "role": "President",
+   "value": 341711,
+   "shares": 20547,
+   "price": 16.63,
+   "date": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1724521/000142299626000014/0001422996-26-000014-index.htm",
+   "updated": "2026-12-18T20:17:41-05:00"
+  },
+  {
+   "side": "vente",
+   "issuer": "Arcus Biosciences, Inc.",
+   "symbol": "RCUS",
+   "owner": "Tang Carolyn C.",
+   "role": "General Counsel",
+   "value": 249327,
+   "shares": 14992,
+   "price": 16.63,
+   "date": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1836662/000183666226000012/0001836662-26-000012-index.htm",
+   "updated": "2026-12-18T20:21:48-05:00"
+  },
+  {
+   "side": "vente",
+   "issuer": "Arcus Biosciences, Inc.",
+   "symbol": "RCUS",
+   "owner": "Goeltz II Robert C.",
+   "role": "Chief Financial Officer",
+   "value": 218295,
+   "shares": 13126,
+   "price": 16.63,
+   "date": "2026-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1724521/000165388126000011/0001653881-26-000011-index.htm",
+   "updated": "2026-12-18T20:17:36-05:00"
+  },
+  {
+   "side": "vente",
+   "issuer": "PubMatic, Inc.",
+   "symbol": "PUBM",
+   "owner": "Kumar Mukul",
+   "role": "PRESIDENT, ENGINEERING",
+   "value": 179346,
+   "shares": 8000,
+   "price": 22.42,
+   "date": "2026-12-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/1833462/000183346226000024/0001833462-26-000024-index.htm",
+   "updated": "2026-12-18T21:14:26-05:00"
+  },
+  {
+   "side": "achat",
+   "issuer": "Agora, Inc.",
+   "symbol": "API",
+   "owner": "Zhao Bin",
+   "role": "Chief Executive Officer",
+   "value": 115148,
+   "shares": 32207,
+   "price": 3.58,
+   "date": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1843236/000119312526503587/0001193125-26-503587-index.htm",
+   "updated": "2026-12-18T21:03:10-05:00"
+  }
+ ],
  "filings": [
   {
    "form": "8-K",
@@ -11,6 +344,18 @@
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/900075/000119312526503454/0001193125-26-503454-index.htm",
    "updated": "2026-12-18T17:29:59-05:00",
+   "items": [
+    "1.01",
+    "2.03",
+    "7.01",
+    "9.01"
+   ],
+   "item_titles": {
+    "1.01": "Entry into a Material Definitive Agreement",
+    "2.03": "Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant",
+    "7.01": "Regulation FD Disclosure",
+    "9.01": "Financial Statements and Exhibits"
+   },
    "excerpt": "Item 1.01\nEntry Into Material Definitive Agreements.\nTerm Loan Credit Agreement\nOn December 18, 2026, Copart, Inc. (“ Copart ”) entered into a Senior Term Loan Credit Agreement (the “ Term Loan Credit Agreement ”) by and among Copart, certain subsidiaries of Copart party thereto, as guarantors, the lenders party thereto, and Wells Fargo Bank, National Association, as administrative agent.\nThe Term Loan Credit Agreement provides for a $1,750.0 million senior term loan facility, denominated solely in U.S. dollars, which was drawn in full in a single borrowing on the closing date (such loans, the “ Term Loans ”), and matures on December 18, 2029. The Term Loans are not subject to scheduled amortization and may be voluntarily prepaid at any time without premium or penalty, subject to customary breakage costs.\nThe Term Loan Credit Agreement is unsecured and is guaranteed by certain of Copart’s domestic subsidiaries meeting materiality thresholds set forth in the Term Loan Credit Agreement. The Term Loan Credit Agreement ranks pari passu in right of payment with the obligations under the Revolving Credit Agreement (as defined below).\nThe Term Loans bear interest based on, at Copart’s option, either (1) Term SOFR plus 1.00% to 1.25% or (2) the base rate plus 0.00% to 0.25%, in each case, depending on Copart’s consolidated total net leverage ratio.\nCopart intends to use the proceeds of the Term Loans for general corporate purposes.\nIncremental Amendment and Amendment No. 1 to Senior Revolving Credit Agreement\nOn December 18, 2026, Copart entered into an Incremental Amendment and Amendment No."
   },
   {
@@ -20,6 +365,14 @@
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1853070/000149315226057509/0001493152-26-057509-index.htm",
    "updated": "2026-12-18T17:28:42-05:00",
+   "items": [
+    "4.01",
+    "9.01"
+   ],
+   "item_titles": {
+    "4.01": "Changes in Registrant's Certifying Accountant",
+    "9.01": "Financial Statements and Exhibits"
+   },
    "excerpt": "Item\n4.01 Changes in Registrant’s Certifying Accountant.\nAs\npreviously reported in the Current Report on Form 8-K filed with the Securities and Exchange Commission (the “SEC”) on April\n17, 2026, on April 13, 2026, in connection with the then-pending merger of SOAR AI, Inc. (formerly known as Volato Group, Inc.) (the\n“Company”) with M2i Global, Inc. (“M2i”), the Company dismissed Elliott Davis, PLLC as its independent registered\npublic accounting firm and engaged TAAD, LLP (“TAAD”), M2i’s independent registered public accounting firm, as the\nCompany’s independent registered public accounting firm. The Company’s merger agreement with M2i was subsequently terminated\non June 4, 2026, and on September 11, 2026, the Company completed its previously announced merger with Alignment Engine, Inc., as described\nin the Current Report on Form 8-K filed with the SEC on September 11, 2026.\nOn\nDecember 14, 2026, as a result of the termination of the M2i merger agreement and the completion of the Alignment Engine, Inc. merger,\nthe Company dismissed TAAD as the Company’s independent registered public accounting firm and re-engaged Elliott Davis, LLC (doing\nbusiness in North Carolina as Elliott Davis, PLLC) (“Elliott Davis”) as the Company’s independent registered public\naccounting firm, including for the audit of the Company’s financial statements for the fiscal year ending December 31, 2026. The\ndismissal of TAAD and the engagement of Elliott Davis were each approved by the Audit Committee of the Board of Directors of the Company.\nIn approving the engagement of Elliott Davis, the Audit Committee considered, among other factors, Elliott Davis’s familiarity\nwith the Company from its prior engagement and its experience serving companies in the data center and digital infrastructure industries."
   },
   {
@@ -32,8 +385,7 @@
    "revenue": 2086159,
    "period_end": "2026-10-31",
    "period_days": 91,
-   "net_income": 85498,
-   "excerpt": "Overview\n– Hotel Operations & Corporate Overhead\nTwo\nprincipal sources of cash to meet our cash requirements, include monthly management/accounting fees primarily from our two hotels,\ndiversification projects, and distributions of our share of the Partnership’s cash flow of the Tucson hotel, as well as\nquarterly distributions from the Albuquerque, New Mexico properties. Additional sources of cash include potential intercompany\nequity additions, loans, and hotel loan repayments, potential future real estate hotel sales/refinances, and potential returns on\ndiversified investments. The Partnership’s principal source of revenue is hotel operations for the hotel property it owns in\nTucson, Arizona, as well as management fees from hotels, IBC, and UniGen and its wholly owned subsidiary UPI Power. Our liquidity,\nincluding our ability to make distributions to our Tucson Investors, will depend upon our ability, and the Partnership’s\nability, to generate sufficient cash flow from hotel operations, from management fees, and from the potential sale and/or refinance\nof the hotel, and to service our debt including repayment of an intercompany loan related to Tucson.\nHotel\noperations experienced relatively stable room rates at the Hotels in the Fiscal Year 2026, and strong, stable occupancy, rates,\nand/or cost controls the First Three Fiscal Quarters of Fiscal 2027, ended October 31, 2026, as the travel industry momentum\nstabilizes.\nWith\napproximately $215,000 of cash as of October 31, 2026, the availability under our bank lines of credit and other credit facilities, and\naccess to related-party financing, we believe that we will have sufficient liquidity to meet our financial obligations as they become\ndue for at least the next twelve months from the issuance date of these consolidated financial statements."
+   "net_income": 85498
   },
   {
    "form": "8-K",
@@ -41,7 +393,21 @@
    "cik": "0001789832",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1789832/000119312526503450/0001193125-26-503450-index.htm",
-   "updated": "2026-12-18T17:27:43-05:00"
+   "updated": "2026-12-18T17:27:43-05:00",
+   "items": [
+    "1.01",
+    "1.02",
+    "2.03",
+    "7.01",
+    "9.01"
+   ],
+   "item_titles": {
+    "1.01": "Entry into a Material Definitive Agreement",
+    "1.02": "Termination of a Material Definitive Agreement",
+    "2.03": "Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant",
+    "7.01": "Regulation FD Disclosure",
+    "9.01": "Financial Statements and Exhibits"
+   }
   },
   {
    "form": "8-K",
@@ -50,6 +416,18 @@
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1883984/000143774926040321/0001437749-26-040321-index.htm",
    "updated": "2026-12-18T17:26:24-05:00",
+   "items": [
+    "1.01",
+    "2.03",
+    "3.02",
+    "9.01"
+   ],
+   "item_titles": {
+    "1.01": "Entry into a Material Definitive Agreement",
+    "2.03": "Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant",
+    "3.02": "Unregistered Sales of Equity Securities",
+    "9.01": "Financial Statements and Exhibits"
+   },
    "excerpt": "Item 1.01 Entry into a Material Definitive Agreement.\nOn December 15, 2026, Aedis Energy Inc., a Delaware corporation (the “Company”), entered into a subscription agreement (the “Subscription Agreement”) with an accredited investor (the “Investor”), pursuant to which the Investor subscribed for a promissory note in the principal amount of $1,250,000 (the “Note”) and 500 shares of the Company’s Series D Convertible Preferred Stock (the “Series D Preferred Stock”) for an aggregate purchase price of $1,000,000. The Investor funded the purchase price, and the Company issued the Note dated December 15, 2026.\nA form of certificate of designation for the Series D Preferred Stock was filed as Exhibit 4.1 to the Company’s Current Report on Form 8-K filed with the Securities and Exchange Commission on April 2, 2026. The Subscription Agreement provides for the issuance of 500 shares of Series D Preferred Stock to the Investor.\nThe Note is an unsecured obligation of the Company issued with a 20% original issue discount. It matures on the earlier of June 15, 2027 and the closing of an equity financing transaction of the Company resulting in net proceeds to the Company of at least $5,000,000 after transaction fees and expenses. The Note bears no interest except during an event of default, when the outstanding principal bears interest at 20% per annum. The Company may prepay the Note in whole or in part without premium or penalty, but the full principal amount, including the original issue discount, remains payable regardless of the date of repayment .\nThe Note provides for events of default, including nonpayment at maturity, certain bankruptcy or insolvency proceedings, dissolution or sale of substantially all assets, and breaches of representations, warranties, covenants or undertakings that remain uncured for 30 days. Upon an event of default, the Investor may, by written notice, accelerate the outstanding principal and accrued interest."
   },
   {
@@ -58,7 +436,17 @@
    "cik": "0001662684",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1662684/000110465926139208/0001104659-26-139208-index.htm",
-   "updated": "2026-12-18T17:25:27-05:00"
+   "updated": "2026-12-18T17:25:27-05:00",
+   "items": [
+    "5.02",
+    "5.07",
+    "9.01"
+   ],
+   "item_titles": {
+    "5.02": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers: Compensatory Arrangements of Certain Officers",
+    "5.07": "Submission of Matters to a Vote of Security Holders",
+    "9.01": "Financial Statements and Exhibits"
+   }
   },
   {
    "form": "8-K",
@@ -66,7 +454,17 @@
    "cik": "0001920145",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526503443/0001193125-26-503443-index.htm",
-   "updated": "2026-12-18T17:23:02-05:00"
+   "updated": "2026-12-18T17:23:02-05:00",
+   "items": [
+    "3.02",
+    "7.01",
+    "8.01"
+   ],
+   "item_titles": {
+    "3.02": "Unregistered Sales of Equity Securities",
+    "7.01": "Regulation FD Disclosure",
+    "8.01": "Other Events"
+   }
   },
   {
    "form": "8-K",
@@ -75,6 +473,14 @@
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/2155223/000153949726003383/0001539497-26-003383-index.htm",
    "updated": "2026-12-18T17:21:58-05:00",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "item_titles": {
+    "8.01": "Other Events",
+    "9.01": "Financial Statements and Exhibits"
+   },
    "excerpt": "Item 8.01. Other\nEvents .\nOn December 16, 2026, BMO Capital Markets Corp. (“ BMO Capital Markets ”), Deutsche Bank Securities Inc. (“ DBSI ”), Goldman Sachs & Co. LLC (“ GS&Co. ”), SG Americas Securities, LLC (“ SGAS ”), UBS Securities LLC (“ UBS Securities ”), Academy Securities, Inc. (“ Academy ”), Bancroft\nCapital, LLC (“ Bancroft ”), Blaylock Van, LLC (“ Blaylock Van ”) and Drexel Hamilton, LLC (“ Drexel ” and, together in such capacity with BMO Capital Markets, DBSI, GS&Co., SGAS, UBS Securities, Academy, Bancroft and Blaylock Van, the “ Underwriters ”) entered into an underwriting agreement with BMO Commercial Mortgage Securities LLC (the “ Depositor ” or the “ Registrant ”), dated December\n16, 2026 (the “ Underwriting Agreement ”), an executed version of which is attached hereto as Exhibit 1, with respect to the sale of the Public Certificates (as defined below) scheduled to occur on or about December 29, 2026 (the “ Closing Date ”). The Public Certificates are expected to have an aggregate initial principal amount of approximately $479,950,000.\nThe Depositor also entered\ninto an agreement to sell the Private Certificates (as defined below), having an aggregate initial principal amount of approximately $59,320,095,\nto BMO Capital Markets, DBSI, GS&Co., SGAS, UBS Securities, Academy, Bancroft, Blaylock Van and Drexel (collectively in such capacity,\nthe “ Initial Purchasers ”), pursuant to a certificate purchase agreement, dated as of December 16, 2026 (the “ Certificate\nPurchase Agreement ”), between the Depositor and the Initial Purchasers. The Private Certificates will be sold in a transaction\nexempt from registration under the Securities Act of 1933, as amended, pursuant to Section 4(a)(2) of the Act."
   },
   {
@@ -83,7 +489,15 @@
    "cik": "0001407583",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1407583/000149315226057499/0001493152-26-057499-index.htm",
-   "updated": "2026-12-18T17:21:23-05:00"
+   "updated": "2026-12-18T17:21:23-05:00",
+   "items": [
+    "1.01",
+    "9.01"
+   ],
+   "item_titles": {
+    "1.01": "Entry into a Material Definitive Agreement",
+    "9.01": "Financial Statements and Exhibits"
+   }
   },
   {
    "form": "8-K",
@@ -91,7 +505,13 @@
    "cik": "0001259429",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1259429/000121390026130998/0001213900-26-130998-index.htm",
-   "updated": "2026-12-18T17:19:59-05:00"
+   "updated": "2026-12-18T17:19:59-05:00",
+   "items": [
+    "8.01"
+   ],
+   "item_titles": {
+    "8.01": "Other Events"
+   }
   },
   {
    "form": "8-K",
@@ -99,7 +519,15 @@
    "cik": "0001836875",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1836875/000183687526000104/0001836875-26-000104-index.htm",
-   "updated": "2026-12-18T17:19:31-05:00"
+   "updated": "2026-12-18T17:19:31-05:00",
+   "items": [
+    "5.07",
+    "9.01"
+   ],
+   "item_titles": {
+    "5.07": "Submission of Matters to a Vote of Security Holders",
+    "9.01": "Financial Statements and Exhibits"
+   }
   },
   {
    "form": "8-K",
@@ -108,6 +536,16 @@
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1803914/000162828026080488/0001628280-26-080488-index.htm",
    "updated": "2026-12-18T17:19:06-05:00",
+   "items": [
+    "1.01",
+    "8.01",
+    "9.01"
+   ],
+   "item_titles": {
+    "1.01": "Entry into a Material Definitive Agreement",
+    "8.01": "Other Events",
+    "9.01": "Financial Statements and Exhibits"
+   },
    "excerpt": "Item 1.01 Entry into a Material Definitive Agreement.\nAmendment No. 9 to the Company’s Amended and Restated Credit and Guaranty Agreement\nOn December 15, 2026, Playboy, Inc. (the “Company”) entered into Amendment No. 9 to its Amended and Restated Credit and Guaranty Agreement and Amendment No. 2 to Pledge and Security Agreement (“Amendment No. 9”), by and among the Company, Playboy Enterprises, Inc. (the “Borrower”), the Company’s subsidiary guarantors party thereto, the lenders party thereto, and DBD Credit Funding LLC, as the administrative agent and the collateral agent, to, substantially concurrently with the closing of the Acquisition and the formation of the Miami JV (each as defined in Item 8.01 below), amend the terms of the Company’s Amended and Restated Credit and Guaranty Agreement, dated as of May 10, 2023 (as amended, amended and restated, supplemented, refinanced, replaced, extended, or otherwise modified from time to time prior to the date of Amendment No. 9, the “Existing Credit Agreement,” and as amended by Amendment No. 9, the “Amended Credit Agreement”), and the Company’s related Pledge and Security Agreement, dated as of May 25, 2021 (as amended, amended and restated, supplemented, refinanced, replaced, extended, or otherwise modified from time to time, including by Amendment No."
   },
   {
@@ -116,7 +554,15 @@
    "cik": "0000866729",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/866729/000119312526503438/0001193125-26-503438-index.htm",
-   "updated": "2026-12-18T17:18:00-05:00"
+   "updated": "2026-12-18T17:18:00-05:00",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "item_titles": {
+    "7.01": "Regulation FD Disclosure",
+    "9.01": "Financial Statements and Exhibits"
+   }
   },
   {
    "form": "8-K",
@@ -124,7 +570,17 @@
    "cik": "0001678660",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1678660/000119312526503436/0001193125-26-503436-index.htm",
-   "updated": "2026-12-18T17:17:26-05:00"
+   "updated": "2026-12-18T17:17:26-05:00",
+   "items": [
+    "1.01",
+    "8.01",
+    "9.01"
+   ],
+   "item_titles": {
+    "1.01": "Entry into a Material Definitive Agreement",
+    "8.01": "Other Events",
+    "9.01": "Financial Statements and Exhibits"
+   }
   },
   {
    "form": "8-K",
@@ -132,7 +588,17 @@
    "cik": "0001973276",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057491/0001493152-26-057491-index.htm",
-   "updated": "2026-12-18T17:15:46-05:00"
+   "updated": "2026-12-18T17:15:46-05:00",
+   "items": [
+    "1.01",
+    "8.01",
+    "9.01"
+   ],
+   "item_titles": {
+    "1.01": "Entry into a Material Definitive Agreement",
+    "8.01": "Other Events",
+    "9.01": "Financial Statements and Exhibits"
+   }
   },
   {
    "form": "10-Q",
@@ -149,6 +615,16 @@
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1787740/000168316826009678/0001683168-26-009678-index.htm",
    "updated": "2026-12-18T17:15:37-05:00",
+   "items": [
+    "1.01",
+    "3.02",
+    "9.01"
+   ],
+   "item_titles": {
+    "1.01": "Entry into a Material Definitive Agreement",
+    "3.02": "Unregistered Sales of Equity Securities",
+    "9.01": "Financial Statements and Exhibits"
+   },
    "excerpt": "Item 1.01 Entry into a Material Definitive Agreement.\nOn December 14, 2026, Valion Bio, Inc. (the “Company”)\nentered into an Amended and Restated Common Stock Purchase Agreement (the “Restated Purchase Agreement”) with Tumim Stone\nCapital, LLC (“Tumim”), amending and restating the Common Stock Purchase Agreement dated February 6, 2026 (the “Original\nAgreement”). The Restated Purchase Agreement continues the existing facility under which the Company has the right, but not the\nobligation, to sell shares of its common stock, par value $0.0001 per share, to Tumim, subject to the agreement’s conditions and\nlimitations. The facility’s total commitment remains $50 million.\nThe Restated Purchase Agreement adds pre-market,\nmarket open and intraday purchase options to the existing one-day and three-day purchase options. The purchase price for each new option\nequals the lowest trade price reported to the consolidated tape during the applicable valuation period. The number of shares in each such\npurchase is limited to the lesser of (i) a Company-selected percentage, not exceeding 20%, of consolidated trading volume during that\nperiod and (ii) $2 million divided by the preceding trading day’s closing sale price for pre-market and market open purchases, or\nthe last sale price immediately before Tumim receives the purchase notice for intraday purchases, rounded to the nearest whole share and\nsubject to applicable adjustments.\nEach new purchase is valued over a specified portion\nof a trading day, with the valuation period ending early upon reaching the applicable volume limit or immediately before a trade below\nthe applicable minimum price threshold. The Company may designate that threshold; otherwise, it is 75% of the preceding trading day’s\nclosing sale price for pre-market and market open purchases, or 75% of the last sale price immediately before receipt of the purchase\nnotice for intraday purchases."
   },
   {
@@ -157,7 +633,13 @@
    "cik": "0001839285",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390026130992/0001213900-26-130992-index.htm",
-   "updated": "2026-12-18T17:15:23-05:00"
+   "updated": "2026-12-18T17:15:23-05:00",
+   "items": [
+    "5.02"
+   ],
+   "item_titles": {
+    "5.02": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers: Compensatory Arrangements of Certain Officers"
+   }
   },
   {
    "form": "8-K",
@@ -165,7 +647,13 @@
    "cik": "0001430306",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1430306/000149315226057490/0001493152-26-057490-index.htm",
-   "updated": "2026-12-18T17:15:16-05:00"
+   "updated": "2026-12-18T17:15:16-05:00",
+   "items": [
+    "8.01"
+   ],
+   "item_titles": {
+    "8.01": "Other Events"
+   }
   },
   {
    "form": "8-K",
@@ -173,7 +661,17 @@
    "cik": "0001340476",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1340476/000119312526503428/0001193125-26-503428-index.htm",
-   "updated": "2026-12-18T17:15:14-05:00"
+   "updated": "2026-12-18T17:15:14-05:00",
+   "items": [
+    "7.01",
+    "8.01",
+    "9.01"
+   ],
+   "item_titles": {
+    "7.01": "Regulation FD Disclosure",
+    "8.01": "Other Events",
+    "9.01": "Financial Statements and Exhibits"
+   }
   },
   {
    "form": "8-K",
@@ -182,6 +680,16 @@
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000121390026130989/0001213900-26-130989-index.htm",
    "updated": "2026-12-18T17:14:55-05:00",
+   "items": [
+    "1.01",
+    "8.01",
+    "9.01"
+   ],
+   "item_titles": {
+    "1.01": "Entry into a Material Definitive Agreement",
+    "8.01": "Other Events",
+    "9.01": "Financial Statements and Exhibits"
+   },
    "excerpt": "Item 1.01. Entry into a Material Definitive Agreement.\nOn December 16, 2026, T1 Energy Inc. (the\n“Company”) entered into a securities purchase agreement (the “Purchase Agreement”) with certain purchasers\n(collectively, the “Purchasers”), providing for the offer and sale to the Purchasers of an aggregate of (i) 52,568,538\nshares (the “Shares”) of the Company’s common stock, par value $0.01 per share (the “Common Stock”),\nand (ii) pre-funded warrants (the “Pre-Funded Warrants”) to purchase up to 21,737,037 shares of Common Stock (such\nshares, the “Pre-Funded Warrant Shares”) at an exercise price of $0.01 per share. Each of the Shares and Pre-Funded\nWarrants was accompanied by warrants to purchase two shares of Common Stock, at an initial exercise price of $1.08 per share (the\n“Common Warrants” and, together with the Pre-Funded Warrants, the “Warrants”), representing Common Warrants\nto purchase an aggregate of 148,611,150 shares of Common Stock (together with the Shares, the Warrants and the Pre-Funded Warrant Shares, the\n“Securities”) that were offered and sold pursuant to the Purchase Agreement. The purchase price to the public for each\nShare, together with its accompanying Common Warrant, was $1.08 and the purchase price to the public for each Pre-Funded Warrant,\ntogether with its accompanying Common Warrant, was $1.07 (equal to the combined price per Share (and accompanying Common Warrant)\nbeing sold in the offering, minus $0.01). The Shares, Pre-Funded Warrants and Common Warrants are each issued separately and not as\nunits.\nThe Pre-Funded Warrants are immediately exercisable\nand may be exercised at any time until the Pre-Funded Warrants are exercised in full. The Common Warrants are immediately exercisable\nand will expire on December 18, 2033, the seventh anniversary of their original issuance date."
   },
   {
@@ -190,7 +698,15 @@
    "cik": "0001023994",
    "filed": "2026-12-18",
    "url": "https://www.sec.gov/Archives/edgar/data/1023994/000121390026130985/0001213900-26-130985-index.htm",
-   "updated": "2026-12-18T17:14:30-05:00"
+   "updated": "2026-12-18T17:14:30-05:00",
+   "items": [
+    "4.02",
+    "9.01"
+   ],
+   "item_titles": {
+    "4.02": "Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review",
+    "9.01": "Financial Statements and Exhibits"
+   }
   },
   {
    "form": "10-K",
@@ -202,8 +718,7 @@
    "revenue": 10969500000,
    "period_end": "2026-10-31",
    "period_days": 364,
-   "net_income": 1133044000,
-   "excerpt": "Generally, such moratoriums relate to insufficient water or sewage facilities or inadequate road capacity.\nIn order to secure certain approvals in some areas, we may be required to provide affordable housing at below market rental or sales prices. The impact of these requirements on us depends on how the various state and local governments in the areas in which we engage, or intend to engage, in development implement their programs for affordable housing. To date, these restrictions have not had a material impact on us.\nWe also are subject to a variety of local, state, and federal statutes, ordinances, rules, and regulations concerning protection of public health and the environment (“environmental laws”). The particular environmental laws that apply to any given community vary according to the location and environmental condition of the site and the present and former uses of the site. An increased regulatory focus on reducing greenhouse gas emissions has led to legislative mandates in certain jurisdictions that require new homes to be more energy efficient than existing homes, or that mandate energy efficient features, such as solar panels, be included in new construction. Complying with these environmental laws may result in delays, may cause us to incur substantial compliance and other costs, and/or may prohibit or severely restrict development in certain environmentally sensitive regions or areas.\nBefore consummating an acquisition of land, we generally engage independent environmental consultants to evaluate land for the potential of hazardous or toxic materials, wastes, or substances, and we believe that because of this, we have not been significantly affected to date by the presence of such materials on our land.\nOur mortgage subsidiary is subject to various state and federal statutes, rules, and regulations, including those that relate to licensing, lending operations, and other areas of mortgage origination and financing."
+   "net_income": 1133044000
   },
   {
    "form": "10-K",
@@ -215,8 +730,7 @@
    "revenue": 53598643,
    "period_end": "2026-09-30",
    "period_days": 364,
-   "net_income": -548007092,
-   "excerpt": "General related to investments, trading and public statements concerning the LUNA digital asset from late 2020 to 2022.\nSeparately, Multicoin Capital Management, LLC and its former managing partner Kyle Samani, who is also the Chairman of our Board of Directors,\nhave been named as co-defendants with Solana Labs in a putative class action relating to the promotion and sale of SOL. The claims were\nvoluntarily dismissed with prejudice on August 11, 2026. These matters have involved allegations of improper marketing practices, misrepresentations\nand unregistered securities offerings with respect to SOL and other digital assets. An adverse outcome of any future proceedings could\nharm the reputation of the Sponsors, our Company and Solana, divert the attention of our Chairman, reduce the price and liquidity of SOL,\nand adversely affect the value of our SOL holdings and the market price of our common stock.\n11\nWe rely significantly on the Sponsors and their affiliates for\nfinancing, asset management and trading, and their interests may conflict with ours.\nAffiliates of the Sponsors\nserve as our lender under the Loan Agreement, as a significant counterparty to our derivative contracts and as our Asset Manager. These\nparties may have interests that differ from those of our other shareholders, including with respect to the terms of financing and derivative\ntransactions, the exercise of remedies upon a default, the allocation of investment opportunities and the timing of purchases and sales\nof SOL. In addition, the Sponsors and their affiliates manage or invest in other digital asset businesses and products that may compete\nwith us. Although we have adopted policies for the review of related-party transactions, these conflicts may not be resolved in our favor,\nand our transactions with related parties may not be on terms as favorable as those we could obtain from unaffiliated third parties."
+   "net_income": -548007092
   },
   {
    "form": "10-K",
@@ -228,8 +742,7 @@
    "revenue": 1413535,
    "period_end": "2025-09-30",
    "period_days": 364,
-   "net_income": -62424863,
-   "excerpt": "General Corporation Law, our restated certificate of incorporation or our amended and restated bylaws, each as amended, or any action asserting a claim against us that is governed by the internal affairs doctrine. This provision would not apply to suits brought to enforce a duty or liability created by the Exchange Act or any other claim for which the US federal courts have exclusive jurisdiction.\nThe choice of forum provision may limit a stockholder’s ability to bring a claim in a judicial forum that it finds favorable for disputes with us or our directors, officers, or other employees, which may discourage such lawsuits against us and our directors, officers and other employees. If a court were to find the choice of forum provision contained in our restated certificate of incorporation or in our amended and restated bylaws, as amended, to be inapplicable or unenforceable in an action, we may incur additional costs associated with resolving such action in other jurisdictions, which could harm our business and financial condition.\nSales of substantial amounts of our outstanding common stock in the public market could cause our common stock price to fall.\nOur common stock price could decline as a result of sales of a large number of shares of common stock or the perception that these sales could occur. These sales, or the possibility that these sales may occur, might also make it more difficult for us to sell equity securities in the future at a time and price that we deem appropriate.\nIn addition, in the future, we may issue shares of common stock, or other equity or debt securities convertible into common stock, in connection with a financing, acquisition, employee arrangement, or otherwise. Any such issuance, including pursuant to any at-the-market agreements, could result in substantial dilution to our existing stockholders and could cause the price of our common stock to decline."
+   "net_income": -62424863
   },
   {
    "form": "10-Q",
@@ -241,8 +754,7 @@
    "revenue": 163700000,
    "period_end": "2026-11-30",
    "period_days": 90,
-   "net_income": 19000000,
-   "excerpt": "Business Overview”, “Business Overview - Products and Services”, “Results of Operations - Three months ended November 30, 2026 compared to the three months ended November 30, 2025 - Revenue - Revenue by Segment”, “Results of Operations - Three months ended November 30, 2026 compared to the three months ended November 30, 2025 - Revenue - Adjusted Gross Margin and Adjusted EBITDA by Segment”, “Results of Operations - Three months ended November 30, 2026 compared to the three months ended November 30, 2025 - Net Income” and “Financial Condition - Contractual and Other Obligations”. Forward-looking statements are based on estimates and assumptions made by the Company in light of its experience and its perception of historical trends, current conditions and expected future developments, as well as other factors that the Company believes are appropriate in the circumstances, including but not limited to, the Company’s expectations regarding its business, strategy, opportunities and prospects, the launch of new products and services, general economic conditions, competition, and the Company’s expectations regarding its financial performance. Many factors could cause the Company’s actual results, performance or achievements to differ materially from those expressed or implied by the forward-looking statements, including, without limitation, the risk factors discussed in Part I, Item 1A “Risk Factors” in the Annual Report.\nAll of these factors should be considered carefully, and readers should not place undue reliance on the Company’s forward-looking statements."
+   "net_income": 19000000
   },
   {
    "form": "10-Q",
@@ -254,8 +766,7 @@
    "revenue": 4961535000,
    "period_end": "2026-11-21",
    "period_days": 83,
-   "net_income": 615760000,
-   "excerpt": "Management’s Discussion and Analysis of Financial Condition and Results of Operations.\nIn Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”), we provide a historical and prospective narrative of our general financial condition, results of operations, liquidity and certain other factors that may affect the future results of AutoZone, Inc. (“AutoZone” or the “Company”). The following MD&A discussion should be read in conjunction with our Condensed Consolidated Financial Statements, related notes to those statements and other financial information, including forward-looking statements and risk factors, that appear elsewhere in this Quarterly Report on Form 10-Q, our Annual Report on Form 10-K for the year ended August 29, 2026, and our other filings with the SEC.\nForward-Looking Statements\nCertain statements herein constitute forward-looking statements that are subject to the safe harbor provisions of the Private Securities Litigation Reform Act of 1995. Forward-looking statements typically use words such as “believe,” “anticipate,” “should,” “intend,” “plan,” “will,” “expect,” “estimate,” “project,” “positioned,” “strategy,” “seek,” “may,” “could” and similar expressions. These statements are based on assumptions and assessments made by our management in light of experience, historical trends, current conditions, expected future developments and other factors that we believe appropriate."
+   "net_income": 615760000
   },
   {
    "form": "10-Q",
@@ -427,7 +938,8 @@
    "cik": "0000040704",
    "filed": "2026-12-17",
    "url": "https://www.sec.gov/Archives/edgar/data/40704/000162828026080045/0001628280-26-080045-index.htm",
-   "updated": "2026-12-17T16:02:36-05:00"
+   "updated": "2026-12-17T16:02:36-05:00",
+   "excerpt": "Management’s Discussion and Analysis of Financial Condition and Results of Operations (MD&A) should be read in conjunction with the MD&A included in our Annual Report on Form 10-K for the fiscal year ended May 31, 2026, for important background regarding, among other things, our key business drivers. Significant trademarks and service marks used in our business are set forth in italics herein. Certain terms used throughout this report are defined in the “Glossary” section below.\nOur key priorities in fiscal 2027 are to strengthen our organic net sales growth, accelerate our enterprise transformation efforts, and drive disciplined capital allocation and returns. Amid a continued challenging macroeconomic backdrop for consumers, we expect category growth to be consistent with recent trends and below our long-term growth projections. With our price investments completed in fiscal 2026, our plans in fiscal 2027 are focused on delivering product innovation and renovation news centered on the benefits that matter most to today’s consumers, including better-for-you benefits like protein and fiber, bold flavors, fun and indulgence, and pet humanization, all of which should help support stronger topline growth. We expect to generate at least $750 million in total savings from our ongoing Holistic Margin Management (HMM) productivity program, our global transformation initiative, and other cost savings actions. These savings are part of our $3 billion cumulative cost savings target through fiscal 2030 and will help offset our forecast for 4 to 5 percent input cost inflation and increased investments in product innovation and renovation in fiscal 2027. In addition to these factors, we expect decreases of approximately 9 points on operating profit and 11 points on EPS in fiscal 2027 from lapping the 53rd week in fiscal 2026, normalizing corporate incentive expense, and the impact of fiscal 2026 divestitures."
   },
   {
    "form": "10-K",
@@ -459,7 +971,8 @@
    "cik": "0000810136",
    "filed": "2026-12-17",
    "url": "https://www.sec.gov/Archives/edgar/data/810136/000114036126048501/0001140361-26-048501-index.htm",
-   "updated": "2026-12-17T13:00:01-05:00"
+   "updated": "2026-12-17T13:00:01-05:00",
+   "excerpt": "General Risk Factors\nWe could be negatively impacted by Environmental, Social and Governance (ESG), climate change and other sustainability-related matters .\nIn recent years, there has been an increased focus from stakeholders on environmental, social, and governance matters, including greenhouse gas emissions and\nclimate-related risks, sustainability, renewable energy, water stewardship, waste management, diversity, equity and inclusion, responsible sourcing and supply chain, human rights, and social responsibility. Evolving stakeholder expectations and\nour efforts to manage these issues, report on them, and accomplish our goals present numerous operational, regulatory, reputational, financial, legal, and other risks, any of which could have a material adverse impact, including on our\nreputation and stock price, reputational harm, including damage to our relationships with customers, suppliers, investors, governments, or other stakeholders, adverse impacts on our ability to manufacture and sell products and maintain our\nmarket share, the success of our collaborations with third parties, increased risk of litigation, investigations, or regulatory enforcement action, unfavorable environmental, social, and governance ratings or investor sentiment, diversion of\nresources and increased costs to control, assess, and report on environmental, social, and governance metrics.\nIneffective internal controls could impact our business and operating results.\nOur internal controls over financial reporting may not prevent or detect misstatements because of their inherent limitations in detecting human errors, the\ncircumvention or overriding of controls, or fraud; even effective internal controls can provide only reasonable assurance with respect to the preparation and fair presentation of financial statements."
   },
   {
    "form": "10-K",
@@ -467,7 +980,8 @@
    "cik": "0000027673",
    "filed": "2026-12-17",
    "url": "https://www.sec.gov/Archives/edgar/data/27673/000110465926138290/0001104659-26-138290-index.htm",
-   "updated": "2026-12-17T11:59:53-05:00"
+   "updated": "2026-12-17T11:59:53-05:00",
+   "excerpt": "Forward-Looking Statements in this report are not the only risks we face.\nGEOPOLITICAL AND MACROECONOMIC RISKS\nJohn Deere’s and our financial results largely depend upon the agricultural market business cycle, as well as general economic conditions and outlook. Negative conditions in the agricultural industry and general economy cause weakened demand for John Deere’s equipment and services.\nJohn Deere’s and our success largely depend on the vitality of the agricultural industry. Historically, the agricultural industry has been cyclical; consequently, sales of agricultural equipment are also cyclical and generally reflect the economic health of the agricultural industry.\nThe economic health of the agricultural industry is affected by numerous factors, including farm income, international trade, farmland values, debt levels, and financing costs. In addition, farm income is influenced by commodity, specialty crop, and protein prices, world grain stocks, acreage available and planted, crop yields, agricultural product demand, soil conditions, farm input costs (including energy prices and the availability and price of fertilizer), and government policies and support. Downturns in the agricultural industry due to these and other factors, which could vary by market, have resulted in decreases in demand for agricultural equipment, adversely affecting John Deere’s and our business and financial performance. Such downturns also negatively impact John Deere’s customers’ and dealers’ financial position, access to credit, and liquidity, and result in increased incidence of delinquency and default on financing that we provide."
   },
   {
    "form": "10-K",
@@ -475,7 +989,8 @@
    "cik": "0000315189",
    "filed": "2026-12-17",
    "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926138268/0001104659-26-138268-index.htm",
-   "updated": "2026-12-17T11:13:02-05:00"
+   "updated": "2026-12-17T11:13:02-05:00",
+   "excerpt": "General economic conditions, interest rates, uncertainty related to trade policies, government spending, the availability of credit, and certain commodity prices, such as those applicable to oil and gas, pulp, paper, and saw logs, also influence sales.\nCompetition\nOur equipment operations sell products and services in a variety of competitive global and regional markets. The principal competitive factors in all markets include product performance, technology features, innovation, quality, distribution, sustainability, financing, customer service, and value. John Deere’s brand recognition is a competitive factor in North America and many other parts of the world.\nThe agricultural equipment industry continues to change and is becoming even more competitive through the emergence and global expansion of many competitors. The competitive environment for our agriculture and turf operations includes some global competitors, such as AGCO Corporation, CLAAS KGaA mbH, CNH Industrial N.V., Kubota Tractor Corporation, and The Toro Company. These competitors have varying numbers of product lines competing with our products and each has varying degrees of regional focus. Additional competition within the agricultural equipment industry has come from local or regional competitors, such as Mahindra & Mahindra Limited, Tractors and Farm Equipment Limited, International Tractors Limited, and Yanmar Agricultural Equipment Co., Ltd., as well as a variety of short-line and specialty manufacturers with differing manufacturing and marketing methods. As technology increasingly enables enhanced productivity in agriculture, the industry is also attracting non-traditional competitors, including technology-focused companies and start-up ventures.\nOur forestry and roadbuilding businesses operate globally. The construction business operates in competitive markets in North and South America, as well as other global markets."
   },
   {
    "form": "10-Q",
@@ -483,7 +998,9 @@
    "cik": "0001347491",
    "filed": "2026-12-17",
    "url": "https://www.sec.gov/Archives/edgar/data/1347491/000215954126000051/0002159541-26-000051-index.htm",
-   "updated": "2026-12-17T09:11:18-05:00"
+   "updated": "2026-12-17T09:11:18-05:00",
+   "excerpt": "Overview\nWe are a “blank check” Company incorporated\non August 17, 2005, as a Delaware corporation. We plan to effect a merger, capital stock exchange, asset acquisition, stock purchase,\nreorganization or similar business combination with one or more businesses. On July 14, 2018, we entered into a Letter of Intent with\nan unrelated third party. Following the change in control of the Company in 2021, the Letter of Intent was abandoned and has not been\npursued thereafter. Except for this Letter of Intent, we have not identified any business combination target and we have not, nor has\nanyone on our behalf, initiated any substantive discussions, directly or indirectly, with respect to identifying any business combination\ntarget.\nUntil we complete an acquisition, we may\nseek to raise additional funds through a private offering of debt or equity to fund our operations, including the costs associated with\nbeing a public company. Other than the letter of financial support from 9A Technologies and Holdings, LLC, our controlling shareholder,\ndescribed in Note 2 to our financial statements, we are not a party to any arrangement or understanding with any third party with respect\nto raising any additional capital.\nWe have neither engaged in any operations nor generated\nany revenues to date. Our activities since inception have been limited to organizational and administrative matters, public-company reporting,\nand the evaluation of potential business combinations. We may not generate any operating revenues until after the completion of a business\ncombination. We expect to incur increased expenses because of being a public company (for legal, financial reporting, accounting and auditing\ncompliance), as well as for due diligence expenses.",
+   "going_concern": true
   },
   {
    "form": "10-Q",
@@ -491,7 +1008,8 @@
    "cik": "0001467373",
    "filed": "2026-12-17",
    "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/0001467373-26-000057-index.htm",
-   "updated": "2026-12-17T06:43:32-05:00"
+   "updated": "2026-12-17T06:43:32-05:00",
+   "excerpt": "Management’s Discussion and Analysis of Financial Condition and Results of Operations 25\ncontinues to be driven by helping our clients accelerate their reinvention and drive business outcomes, by redesigning processes and operating models, modernizing and implementing technology and data foundations, and leveraging cloud, software enterprise platforms, security, AI and data, as well as our change capabilities to help clients build new skills and drive the successful adoption of new processes and technologies. In addition, clients continue to be focused on initiatives designed to deliver cost savings, supply chain and operational resilience, as well as to accelerate growth and improve customer experiences. While we continue to experience demand for these services, particularly large transformation programs, the discretionary spending environment continues to impact smaller contracts with a shorter duration.\nIn our managed services business, revenues for the first quarter of fiscal 2027 increased 3% in U.S. dollars and 4% in local currency compared to the first quarter of fiscal 2026. Managed services revenue growth in local currency for the first quarter of fiscal 2027 was driven by very strong growth in EMEA, modest growth in Asia Pacific and slight growth in the Americas. We continue to assist clients with reinvented operations, application development and maintenance, and infrastructure management including cloud, security, AI and data. Clients continue to be focused on transforming their operations through technology, AI and data, and leveraging our proprietary assets and platforms and talent to drive productivity and cost savings.\nAs we are a global company, our revenues are denominated in multiple currencies and may be significantly affected by currency exchange rate fluctuations. While a significant portion of our revenues are in U.S. dollars, the majority of our revenues are denominated in other currencies, including the Euro, U.K. pound and Japanese yen."
   }
  ]
 }
