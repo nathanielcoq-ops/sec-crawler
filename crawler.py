@@ -75,6 +75,46 @@ def enrich(row):
     if net: row["net_income"] = net["value"]
 
 
+DOC_RE = re.compile(r'href="(?:/ix\?doc=)?(/Archives/edgar/data/[^"]+?\.htm)"', re.I)
+
+
+def clean_text(raw):
+    raw = re.sub(r"(?is)<ix:header>.*?</ix:header>", " ", raw)
+    raw = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
+    raw = re.sub(r"(?s)<[^>]+>", " ", raw)
+    return re.sub(r"\s+", " ", html.unescape(raw)).strip()
+
+
+def pick_excerpt(text, form, n=1800):
+    """Garde un passage lisible : apres la page de garde, debut du vrai contenu."""
+    start = 0
+    if form.startswith("8-K"):
+        m = re.search(r"Item\s+\d\.\d\d", text)
+        start = m.start() if m else len(text) // 8
+    else:
+        ms = list(re.finditer(r"Item\s+1\.?\s", text))
+        start = ms[1].start() if len(ms) > 1 else (ms[0].start() if ms else len(text) // 8)
+    chunk = text[start:start + n + 80]
+    if len(chunk) > n:
+        chunk = chunk[:n].rsplit(" ", 1)[0]
+    return chunk
+
+
+def fetch_excerpt(row):
+    try:
+        idx = get(row["url"]).decode("utf-8", "ignore")
+        m = DOC_RE.search(idx)
+        if not m:
+            return
+        raw = urllib.request.urlopen(urllib.request.Request(
+            "https://www.sec.gov" + m.group(1), headers={"User-Agent": UA, "Accept-Encoding": "identity"}), timeout=25).read(1_500_000)
+        ex = pick_excerpt(clean_text(raw.decode("utf-8", "ignore")), row["form"])
+        if len(ex) > 200 and len(re.findall(r"Item\s+\d", ex)) <= 3:  # evite les tables des matieres
+            row["excerpt"] = ex
+    except Exception:
+        return
+
+
 def main(path="data.json"):
     rows, errors = [], []
     for form, n in TYPES.items():
@@ -91,6 +131,13 @@ def main(path="data.json"):
     for r in uniq:
         if r["form"] in ("10-K", "10-Q") and done < ENRICH_MAX:
             enrich(r); done += 1; time.sleep(0.25)
+    quota = {"8-K": 8, "10-Q": 3, "10-K": 3}
+    for r in uniq:
+        if quota.get(r["form"], 0) > 0:
+            fetch_excerpt(r)
+            if "excerpt" in r:
+                quota[r["form"]] -= 1
+            time.sleep(0.3)
     out = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "source": "SEC EDGAR (public)", "count": len(uniq), "errors": errors, "filings": uniq}
     json.dump(out, open(path, "w"), ensure_ascii=False, indent=1)
