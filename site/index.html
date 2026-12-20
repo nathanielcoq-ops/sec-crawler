@@ -31,10 +31,10 @@ h1 small{color:var(--warn);font-size:11px;border:1px solid var(--warn);padding:1
 </header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px;margin:14px 0}
-.hl{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);grid-template-rows:410px;gap:12px;margin:14px 0}
+.hl{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;height:100%}
 .hr{min-width:0}
-@media (max-width:900px){.hero{grid-template-columns:1fr}.hr{order:-1}#term{min-height:130px}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;grid-template-rows:auto}.hr{order:-1}.hl{height:auto}#term{flex:none!important;height:200px}}
 </style>
 <style>
 #spbox{position:relative;border:1px solid var(--line);background:rgba(0,12,4,.82);margin:0;height:410px;overflow:hidden}
@@ -43,18 +43,18 @@ h1 small{color:var(--warn);font-size:11px;border:1px solid var(--warn);padding:1
 @media (max-width:900px){#spbox{height:380px}}
 </style>
 <style>
-#term{margin:0;border:1px solid var(--line);background:rgba(0,12,4,.82);padding:10px 12px;flex:1;min-height:150px;overflow:hidden;font-size:12px;color:var(--dim)}
+#term{margin:0;border:1px solid var(--line);background:rgba(0,12,4,.82);padding:8px 12px;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;font-size:12px;color:var(--dim);scrollbar-width:thin;scrollbar-color:#1f8a4c #020402}
+#term::-webkit-scrollbar{width:8px}#term::-webkit-scrollbar-track{background:#020402}#term::-webkit-scrollbar-thumb{background:#1f8a4c;border-radius:4px}
 #term div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #term .mt{color:#ff7aa8}
 #term .ok{color:var(--fg)} #term .wn{color:var(--warn)}
 .cur::after{content:"█";animation:b 1s infinite}
 </style>
 <style>
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
-.st{border:1px solid var(--line);background:rgba(0,12,4,.82);padding:8px 12px}
-.st:last-child{grid-column:1/-1}
-.st b{display:block;font-size:20px;text-shadow:0 0 6px rgba(57,255,136,.4)}
-.st span{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;flex:none}
+.st{border:1px solid var(--line);background:rgba(0,12,4,.82);padding:5px 9px;min-width:0}
+.st b{display:block;font-size:16px;text-shadow:0 0 6px rgba(57,255,136,.4)}
+.st span{color:var(--mut);font-size:9px;text-transform:uppercase;letter-spacing:.06em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <div class="hero"><div class="hl">
 <div id="term" role="log" aria-label="Journal du crawler"></div>
@@ -112,7 +112,7 @@ function render(){
 function stats(){
   const c=f=>D.filings.filter(x=>x.form===f).length,fin=D.filings.filter(x=>x.revenue!=null);
   const top=fin.slice().sort((a,b)=>b.revenue-a.revenue)[0];
-  $("#stats").innerHTML=[[D.count,"rapports crawlés"],[c("10-K"),"10-K annuels"],[c("10-Q"),"10-Q trimestriels"],[c("8-K"),"8-K événements"],[top?money(top.revenue):"—","plus gros revenu ("+(top?esc(top.company.split(" ")[0]):"")+")"]]
+  $("#stats").innerHTML=[[D.count,"rapports crawlés"],[c("10-K"),"10-K annuels"],[c("10-Q"),"10-Q trimestriels"],[c("8-K"),"8-K événements"],[top?money(top.revenue):"—","top revenu : "+(top?esc(top.company.split(" ")[0]):"")]]
    .map(([v,l])=>`<div class="st"><b>${v}</b><span>${l}</span></div>`).join("");
 }
 function tick(){
@@ -132,7 +132,13 @@ async function boot(){
     ["> parse atom → "+D.count+" entrées uniques","ok"],["> enrichissement XBRL (revenus, résultat net) ... ok","ok"],...(D.errors.length?[["! erreurs: "+D.errors.join("; "),"wn"]]:[]),["> terminé. snapshot prêt.","ok"]];
   for(const [t,c] of log){line(esc(t),c);await wait(matchMedia("(prefers-reduced-motion:reduce)").matches?0:260)}
   T.lastElementChild.classList.add("cur");
-  window.spiderLog=(t,c)=>{T.querySelector(".cur")?.classList.remove("cur");line(esc(t),c);while(T.children.length>60)T.firstElementChild.remove();T.lastElementChild.classList.add("cur")};
+  window.spiderLog=(t,c)=>{
+    const stick=T.scrollTop+T.clientHeight>=T.scrollHeight-30,keep=T.scrollTop;
+    T.querySelector(".cur")?.classList.remove("cur");line(esc(t),c);
+    while(T.children.length>300){const f=T.firstElementChild;if(!stick)T.scrollTop-=f.offsetHeight;f.remove()}
+    T.lastElementChild.classList.add("cur");
+    T.scrollTop=stick?T.scrollHeight:keep;
+  };
   stats();render();
 }
 $("#q").addEventListener("input",()=>D&&render());
