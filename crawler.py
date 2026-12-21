@@ -8,15 +8,22 @@
 5) achats / ventes d'actions des dirigeants (Form 4)
 Sortie : data.json.   Usage : python3 crawler.py [sortie.json]
 """
-import json, re, sys, time, urllib.request, html
+import json, os, re, sys, time, urllib.request, html
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
-UA = "DayclipsCrawler/0.2 (beta; contact@example.com)"  # la SEC exige un User-Agent identifiable
-FEED = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type={t}&count={n}&output=atom"
+# la SEC exige un User-Agent avec un vrai contact : secret GitHub SEC_CONTACT (jamais ecrit dans le depot)
+CONTACT = os.environ.get("SEC_CONTACT", "").strip()
+UA = "DayclipsCrawler/0.3 (beta; " + (CONTACT or "+https://github.com/nathanielcoq-ops/sec-crawler") + ")"
+FEED = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type={t}&start={s}&count={n}&output=atom"
 FACTS = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
 NS = {"a": "http://www.w3.org/2005/Atom"}
-TYPES = {"10-K": 20, "10-Q": 20, "8-K": 20}
+TYPES = ["10-K", "10-Q", "8-K"]
+PAGE = 100          # depots par page du flux
+MAX_PAGES = 5       # on remonte jusqu'aux depots deja connus, au plus 500 par type
+KEEP = 600          # taille de l'historique
+KEEP_EXCERPTS = 40  # extraits de texte conserves (les plus recents)
+ALERT_DAYS = 4      # une alerte reste affichee 4 jours (couvre un week-end)
 ENRICH_MAX = 14
 FORM4_MAX = 50
 PAUSE = 0.15  # la SEC tolere ~10 requetes/s
@@ -50,8 +57,8 @@ def get(url):
         return r.read()
 
 
-def parse_feed(form, n):
-    root = ET.fromstring(get(FEED.format(t=form, n=n)))
+def parse_feed(form, n, start=0):
+    root = ET.fromstring(get(FEED.format(t=form, n=n, s=start)))
     out = []
     for e in root.findall("a:entry", NS):
         title = e.findtext("a:title", "", NS)
@@ -85,6 +92,26 @@ def latest_fact(facts, tags, unit="USD", end=None, days=None):
             if not best or it["end"] > best["end"]:
                 best = {"value": it["val"], "end": it["end"], "days": d}
     return best
+
+
+def new_filings(form, known):
+    """Pages du flux, de la plus recente a la plus ancienne, jusqu'a rejoindre l'historique."""
+    out = []
+    for page in range(MAX_PAGES):
+        batch = parse_feed(form, PAGE, page * PAGE)
+        out += batch
+        time.sleep(0.4)
+        if not known or len(batch) < PAGE * 0.8 or any(r["url"] in known for r in batch):
+            break
+    return out
+
+
+def load_history(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f).get("filings", [])
+    except (OSError, ValueError):
+        return []
 
 
 def enrich(row):
@@ -328,47 +355,65 @@ def insider_alerts(ins):
 
 
 def main(path="data.json"):
+    if not CONTACT:
+        print("AVERTISSEMENT : secret SEC_CONTACT absent, la SEC peut bloquer le crawler")
     rows, errors = [], []
-    for form, n in TYPES.items():
+    history = load_history(path)
+    known = {r["url"] for r in history}
+    for form in TYPES:
         try:
-            rows += parse_feed(form, n)
+            rows += new_filings(form, known)
         except Exception as ex:
             errors.append(f"{form}: {ex}")
-        time.sleep(0.4)
+    # l'historique passe en premier : ses lignes sont deja enrichies
     seen, uniq = set(), []
-    for r in sorted(rows, key=lambda r: r["updated"], reverse=True):
+    for r in history + rows:
         if r["url"] not in seen:
             seen.add(r["url"]); uniq.append(r)
-    # types d'evenement des 8-K
+    uniq.sort(key=lambda r: r["updated"], reverse=True)
+    uniq = uniq[:KEEP]
+    # types d'evenement des 8-K (seulement ceux pas encore lus)
     for r in uniq:
-        if r["form"].startswith("8-K"):
-            fetch_index(r)
+        if r["form"].startswith("8-K") and "items" not in r:
+            if fetch_index(r):
+                r.setdefault("items", [])  # lu : ne pas relire au prochain passage
     # chiffres XBRL
     done = 0
     for r in uniq:
-        if r["form"] in ("10-K", "10-Q") and done < ENRICH_MAX:
-            enrich(r); done += 1; time.sleep(0.2)
+        if r["form"] in ("10-K", "10-Q") and not r.get("xbrl_done") and done < ENRICH_MAX:
+            enrich(r); r["xbrl_done"] = True; done += 1; time.sleep(0.2)
     # extraits de texte : 8-K les plus graves d'abord
     def prio(r):
         codes = [SEV_RANK[ITEMS[c][0]] for c in r.get("items", []) if c in ITEMS]
         return min(codes) if codes else 9
     quota = {"10-Q": 3, "10-K": 3}
     k8 = 0
-    for r in sorted(uniq, key=lambda r: (prio(r), r["updated"]), reverse=False):
+    for r in sorted(uniq, key=lambda r: r["updated"], reverse=True):
+        r.setdefault("text_done", "excerpt" in r)
+    for r in sorted((r for r in uniq[:100] if not r["text_done"]), key=prio):  # tri stable : recents d'abord
         if r["form"].startswith("8-K") and k8 < 10:
             fetch_excerpt(r)
+            r["text_done"] = True
             k8 += "excerpt" in r
         elif quota.get(r["form"], 0) > 0:
             fetch_excerpt(r)
+            r["text_done"] = True
             quota[r["form"]] -= "excerpt" in r
     insiders = fetch_insiders()
     alerts = []
+    since = (datetime.now(timezone.utc) - timedelta(days=ALERT_DAYS)).date().isoformat()
     for r in uniq:
-        alerts += alerts_for(r)
+        if r["filed"] >= since:
+            alerts += alerts_for(r)
     alerts += insider_alerts(insiders)
     alerts.sort(key=lambda a: (SEV_RANK[a["sev"]], -int(re.sub(r"\D", "", a["updated"])[:14] or 0)))
-    for r in uniq:
+    n_text = 0
+    for r in uniq:  # tries du plus recent au plus ancien
         r.pop("_idx", None)
+        if "excerpt" in r:
+            n_text += 1
+            if n_text > KEEP_EXCERPTS:
+                del r["excerpt"]
     out = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "source": "SEC EDGAR (public)", "count": len(uniq), "errors": errors,
            "alerts": alerts[:16], "insiders": insiders, "filings": uniq}

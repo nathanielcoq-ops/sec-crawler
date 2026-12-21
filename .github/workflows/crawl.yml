@@ -10,7 +10,7 @@ permissions:
   id-token: write
 concurrency:
   group: crawl
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   crawl:
     runs-on: ubuntu-latest
@@ -18,7 +18,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Recuperer l'historique publie
+        run: |
+          curl -fsS --retry 3 -o /tmp/prev.json "https://nathanielcoq-ops.github.io/sec-crawler/data.json?t=$(date +%s)" \
+            && mv /tmp/prev.json site/data.json || echo "historique indisponible : copie du depot utilisee"
       - name: Lancer le crawler
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
         run: python3 crawler.py site/data.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
